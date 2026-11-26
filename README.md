@@ -1,8 +1,25 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg)
 
-# Tiny Tapeout Analog Project Template
+# 8-bit SAR ADC (Tiny Tapeout TTSKY26e, sky130)
 
-- [Read the documentation for project](docs/info.md)
+![](../../workflows/test/badge.svg)
+
+- [Project documentation](docs/info.md)
+- [Design notes and tapeout cautions](docs/design-notes.md)
+
+## Layout of this repo
+
+| Path | What |
+|---|---|
+| `info.yaml` | Tiny Tapeout project info: 1x2 analog tile, 2 analog pins (VIN, VREF), pinout |
+| `src/tt_um_cursedrock17_adc.v` | Top-level port list |
+| `src/digital/sar_logic.v` | SAR control logic |
+| `test/` | cocotb tests for the SAR logic (`make -C test`) |
+| `xschem/<block>/` | Schematics: comparator, cdac, sample_hold, sar_top |
+| `sim/<block>/` | ngspice testbenches, run with `sim/run.sh <block> <corner>...` |
+| `mag/` | Magic layout |
+| `gds/`, `lef/` | **Placeholder** layout (no devices) so the precheck passes; see `mag/README.md` |
+| `scripts/make_placeholder_gds.py` | Regenerates the placeholder from the 1x2 template DEF |
 
 ## What is Tiny Tapeout?
 

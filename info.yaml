@@ -5,7 +5,7 @@ project:
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "8-bit SAR ADC on SKY130"      # One line description of what your project does
   language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  clock_hz:     10000000       # TODO(Lucas): SAR clock. Use an exact 1/2/5/10/16/25/50 MHz (docs/design-notes.md)
 
   # How many tiles your design occupies? A single tile is about 167x108 uM.
   tiles: "1x2"          # Valid values for analog projects: 1x2, 2x2
@@ -26,7 +26,7 @@ project:
 pinout:
   # Inputs
   ui[0]: "START"
-  ui[1]: ""
+  ui[1]: "CONT"
   ui[2]: ""
   ui[3]: ""
   ui[4]: ""
@@ -45,8 +45,8 @@ pinout:
   uo[7]: "D7"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
+  uio[0]: "BUSY"
+  uio[1]: "DONE"
   uio[2]: ""
   uio[3]: ""
   uio[4]: ""

@@ -1,0 +1,42 @@
+name: test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install iverilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python packages
+        run: pip install -r test/requirements.txt
+
+      - name: Run SAR logic tests (cocotb)
+        run: |
+          cd test
+          make clean
+          make
+          # make exits 0 even when a cocotb test fails, so check the results file
+          ! grep -q failure results.xml
+
+      - name: Upload VCD
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-vcd
+          path: test/tb.vcd

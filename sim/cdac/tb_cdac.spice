@@ -1,0 +1,34 @@
+* CDAC testbench: top-plate voltage for each code, settling per bit
+* Run: sim/run.sh cdac tt ss ff   (and the RC corners, docs/design-notes.md)
+*
+* TODO(Lucas): export xschem/cdac/cdac.sch to xschem/cdac/cdac.spice and set
+* the pin order below. Unit cap, top-plate parasitic and switch sizes are
+* yours to pick.
+
+.include ../common/corner.spice
+.include ../../xschem/cdac/cdac.spice
+
+.param vdd=1.8
+
+Vdd vdd 0 {vdd}
+Vss vss 0 0
+* bottom-plate controls d7..d0 (1 = VDPWR). Example: code 0x80
+Vd7 d7 0 {vdd}
+Vd6 d6 0 0
+Vd5 d5 0 0
+Vd4 d4 0 0
+Vd3 d3 0 0
+Vd2 d2 0 0
+Vd1 d1 0 0
+Vd0 d0 0 0
+
+* TODO(Lucas): pin order of your subcircuit
+Xdac top d7 d6 d5 d4 d3 d2 d1 d0 vdd vss cdac
+
+.control
+  op
+  print v(top)
+  * TODO(Lucas): loop codes with alter, check DNL/INL against an ideal ramp
+.endc
+
+.end

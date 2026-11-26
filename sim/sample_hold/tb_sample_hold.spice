@@ -1,0 +1,28 @@
+* Sample-and-hold testbench: tracking error, charge injection, droop
+* Run: sim/run.sh sample_hold tt ss ff sf fs
+*
+* TODO(Lucas): export xschem/sample_hold/sample_hold.sch to
+* xschem/sample_hold/sample_hold.spice and set the pin order below.
+
+.include ../common/corner.spice
+.include ../../xschem/sample_hold/sample_hold.spice
+
+.param vdd=1.8 fin=97.65625k tclk=100n
+
+Vdd vdd 0 {vdd}
+Vss vss 0 0
+* keep the input inside 0..1.8 V (ua pin limit)
+Vin vin 0 sin(0.9 0.8 {fin})
+* sample high for 2 clocks out of 19 (SAMPLE_CYCLES=2 in sar_logic.v)
+Vs  smp 0 pulse(0 {vdd} 0 50p 50p {2*tclk} {19*tclk})
+
+* TODO(Lucas): pin order of your subcircuit
+Xsh vin smp vout vdd vss sample_hold
+Chold vout 0 1p
+
+.control
+  tran 100p 20u
+  * TODO(Lucas): measure held value vs. vin at the sampling instant
+.endc
+
+.end

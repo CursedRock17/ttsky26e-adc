@@ -1,0 +1,16 @@
+* Whole-ADC testbench: slow ramp in, codes out (for DNL/INL)
+* Run: sim/run.sh sar_top tt
+*
+* TODO(Lucas): once comparator, CDAC and S/H are in, build
+* xschem/sar_top/sar_top.sch with the SAR logic (from src/digital/sar_logic.v,
+* simulated either as a hardened netlist or through ngspice's d_cosim /
+* XSPICE digital), then export xschem/sar_top/sar_top.spice.
+
+.include ../common/corner.spice
+* .include ../../xschem/sar_top/sar_top.spice
+
+.control
+  echo "tb_sar_top: not wired yet"
+.endc
+
+.end

@@ -1,0 +1,43 @@
+* Comparator testbench: decision and delay vs. differential input
+* Run: sim/run.sh comparator tt ss ff sf fs
+*      sim/run.sh comparator tt_mm     (Monte Carlo offset, see .control)
+*
+* TODO(Lucas): export the netlist from xschem/comparator/comparator.sch to
+* xschem/comparator/comparator.spice (xschem: Simulation > LVS netlist off,
+* top level is a subcircuit) and check the pin order below matches.
+
+.include ../common/corner.spice
+.include ../../xschem/comparator/comparator.spice
+
+.param vdd=1.8 vcm=0.9 vdiff=1m tclk=100n
+
+Vdd  vdd  0 {vdd}
+Vss  vss  0 0
+Vinp inp  0 {vcm + vdiff/2}
+Vinn inn  0 {vcm - vdiff/2}
+* strobe: low = reset (outputs precharged), high = evaluate
+Vclk clk  0 pulse(0 {vdd} 10n 50p 50p {tclk/2} {tclk})
+
+* TODO(Lucas): pin order of your subcircuit
+Xcmp inp inn clk outp outn vdd vss comparator
+
+* kickback and load from the SAR logic input
+Cp outp 0 5f
+Cn outn 0 5f
+
+.control
+  set num_threads=4
+  tran 10p 300n
+  meas tran tdec trig v(clk) val=0.9 rise=2 targ v(outp) val=0.9 fall=1
+  meas tran outp_eval find v(outp) at=150n
+  * Monte Carlo (only meaningful with the tt_mm corner):
+  * repeat 200
+  *   reset
+  *   tran 10p 150n
+  *   meas tran dec find v(outp) at=60n
+  * end
+  * TODO(Lucas): for sigma Vos, sweep vdiff per run (bisection) or use a slow
+  * input ramp and record the crossing; see docs/design-notes.md.
+.endc
+
+.end

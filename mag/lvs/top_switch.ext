@@ -1,0 +1,148 @@
+timestamp 1796061984
+version 8.3
+tech sky130A
+style ngspice()
+scale 1000 1 500000
+resistclasses 4400000 2200000 950000 3050000 120000 197000 114000 191000 120000 197000 114000 191000 48200 319800 2000000 48200 48200 12800 125 125 47 47 29 5
+use top_switch_sky130_fd_pr__nfet_01v8_ZQVUSJ top_switch_N2 1 0 2393 0 1 970
+use top_switch_sky130_fd_pr__pfet_01v8_87DYG9 top_switch_P2 1 0 1699 0 1 979
+use top_switch_sky130_fd_pr__pfet_01v8_87DYG9 top_switch_P1 1 0 1077 0 1 979
+use top_switch_sky130_fd_pr__nfet_01v8_ZQVUSJ top_switch_N1 1 0 383 0 1 970
+port "refh" 7 2636 698 2716 762 m2
+port "vdd" 4 0 428 84 512 m3
+port "top" 6 0 698 80 762 m2
+port "vcm" 5 0 1178 80 1242 m2
+port "vss" 3 0 1428 84 1512 m3
+port "ts_n" 2 1585 0 1665 80 m2
+port "ts" 1 1585 2049 1665 2129 m2
+node "refh" 3 354.273 2636 698 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9984 696 70526 2346 0 0 0 0 0 0 0 0
+node "vdd" 3 1009.45 0 428 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6656 464 14112 672 229656 5636 0 0 0 0 0 0
+node "top" 4 432.422 0 698 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9984 696 80510 2658 0 0 0 0 0 0 0 0
+node "vcm" 9 686.752 0 1178 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 26624 1856 162832 5230 0 0 0 0 0 0 0 0
+node "vss" 3 1011.04 0 1428 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6656 464 14112 672 228144 5600 0 0 0 0 0 0
+node "ts_n" 12 1671.46 1585 0 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 241136 8808 66976 2072 0 0 0 0 0 0 0 0
+node "ts" 13 2202.4 1585 2049 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 221312 7968 170928 5226 0 0 0 0 0 0 0 0
+substrate "VSUBS" 0 0 -1073741817 -1073741817 space 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cap "top" "vcm" 132.499
+cap "top" "ts_n" 53.2418
+cap "top" "ts" 100.942
+cap "top" "refh" 8.2243
+cap "top" "vdd" 80.2228
+cap "top" "vss" 4.79795
+cap "vcm" "ts_n" 225.348
+cap "vcm" "ts" 400.315
+cap "vcm" "refh" 94.8204
+cap "vcm" "vdd" 16.6695
+cap "vcm" "vss" 162.566
+cap "ts_n" "ts" 392.948
+cap "ts_n" "refh" 171.355
+cap "ts_n" "vdd" 252.116
+cap "ts_n" "vss" 99.3651
+cap "ts" "refh" 96.9425
+cap "ts" "vdd" 97.9669
+cap "ts" "vss" 398.096
+cap "refh" "vdd" 55.8016
+cap "refh" "vss" 4.82253
+cap "vdd" "vss" 202.33
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_n227_n874#" 213.823
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_63_n700#" 215.11
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_n81_n788#" 229.533
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_n33_n700#" 92.8742
+cap "top_switch_P1/w_n311_n919#" "top_switch_P1/a_63_n797#" 518.691
+cap "top_switch_N1/a_n227_n874#" "top_switch_N1/a_63_n700#" 21.6499
+cap "top_switch_N1/a_n227_n874#" "top_switch_N1/a_n81_n788#" 188.984
+cap "top_switch_N1/a_n227_n874#" "top_switch_N1/a_n33_n700#" 66.8619
+cap "top_switch_N1/a_n227_n874#" "top_switch_P1/a_63_n797#" 0.808057
+cap "top_switch_N1/a_63_n700#" "top_switch_N1/a_n81_n788#" 587.034
+cap "top_switch_N1/a_63_n700#" "top_switch_N1/a_n33_n700#" 395.773
+cap "top_switch_N1/a_63_n700#" "top_switch_P1/a_63_n797#" 13.928
+cap "top_switch_N1/a_n81_n788#" "top_switch_N1/a_n33_n700#" 7.72256
+cap "top_switch_N1/a_n81_n788#" "top_switch_P1/a_63_n797#" -60.0708
+cap "top_switch_N1/a_n33_n700#" "top_switch_P1/a_63_n797#" 620.641
+cap "top_switch_N1/a_n33_n700#" "top_switch_P2/a_111_n700#" 0.10513
+cap "top_switch_P1/a_63_n797#" "top_switch_P2/a_111_n700#" -4.40086
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_n227_n874#" 230.274
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_63_n700#" 204.462
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_n81_n788#" 13.2334
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_n33_n700#" 2.53
+cap "top_switch_P1/w_n311_n919#" "top_switch_P1/a_63_n797#" 622.477
+cap "top_switch_P1/w_n311_n919#" "top_switch_P2/a_111_n700#" 27.5263
+cap "top_switch_N1/a_n227_n874#" "top_switch_N1/a_63_n700#" 16.7774
+cap "top_switch_N1/a_n227_n874#" "top_switch_N1/a_n81_n788#" 189.055
+cap "top_switch_N1/a_n227_n874#" "top_switch_P1/a_63_n797#" 222.999
+cap "top_switch_N1/a_n227_n874#" "top_switch_P2/a_111_n700#" 67.4774
+cap "top_switch_N1/a_63_n700#" "top_switch_N1/a_n81_n788#" 594.54
+cap "top_switch_N1/a_63_n700#" "top_switch_N1/a_n33_n700#" 0.142152
+cap "top_switch_N1/a_63_n700#" "top_switch_P1/a_63_n797#" 99.6748
+cap "top_switch_N1/a_63_n700#" "top_switch_P2/a_111_n700#" 343.567
+cap "top_switch_N1/a_n81_n788#" "top_switch_P1/a_63_n797#" -72.1275
+cap "top_switch_N1/a_n81_n788#" "top_switch_P2/a_111_n700#" 15.6481
+cap "top_switch_N1/a_n33_n700#" "top_switch_P1/a_63_n797#" 0.324269
+cap "top_switch_N1/a_n33_n700#" "top_switch_P2/a_111_n700#" 0.0577151
+cap "top_switch_P1/a_63_n797#" "top_switch_P2/a_111_n700#" 679.771
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_n227_n874#" 139.274
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_63_n700#" -1.75658
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_n81_n788#" 175.487
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_n33_n700#" -18.5697
+cap "top_switch_P1/w_n311_n919#" "top_switch_P1/a_63_n797#" 184.44
+cap "top_switch_N1/a_n227_n874#" "top_switch_N1/a_63_n700#" 100.847
+cap "top_switch_N1/a_n227_n874#" "top_switch_N1/a_n81_n788#" 76.6082
+cap "top_switch_N1/a_n227_n874#" "top_switch_N1/a_n33_n700#" 68.1143
+cap "top_switch_N1/a_n227_n874#" "top_switch_P1/a_63_n797#" 12.8162
+cap "top_switch_N1/a_n227_n874#" "top_switch_P2/a_111_n700#" 0.10795
+cap "top_switch_N1/a_63_n700#" "top_switch_N1/a_n81_n788#" 261.05
+cap "top_switch_N1/a_63_n700#" "top_switch_N1/a_n33_n700#" -4.54747e-13
+cap "top_switch_N1/a_63_n700#" "top_switch_P1/a_63_n797#" 21.2048
+cap "top_switch_N1/a_n81_n788#" "top_switch_N1/a_n33_n700#" 89.3455
+cap "top_switch_N1/a_n81_n788#" "top_switch_P1/a_63_n797#" -25.7131
+cap "top_switch_N1/a_n81_n788#" "top_switch_P2/a_111_n700#" 0.00459584
+cap "top_switch_N1/a_n33_n700#" "top_switch_P1/a_63_n797#" 170.787
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_n227_n874#" 136.209
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_63_n700#" -1.75658
+cap "top_switch_P1/w_n311_n919#" "top_switch_N1/a_n81_n788#" 165.339
+cap "top_switch_P1/w_n311_n919#" "top_switch_P1/a_63_n797#" 181.053
+cap "top_switch_P1/w_n311_n919#" "top_switch_P2/a_111_n700#" -18.6529
+cap "top_switch_N1/a_n227_n874#" "top_switch_N1/a_63_n700#" 98.0951
+cap "top_switch_N1/a_n227_n874#" "top_switch_N1/a_n81_n788#" 135.066
+cap "top_switch_N1/a_n227_n874#" "top_switch_N1/a_n33_n700#" 0.25302
+cap "top_switch_N1/a_n227_n874#" "top_switch_P1/a_63_n797#" 74.3237
+cap "top_switch_N1/a_n227_n874#" "top_switch_P2/a_111_n700#" 66.424
+cap "top_switch_N1/a_63_n700#" "top_switch_N1/a_n81_n788#" 348.615
+cap "top_switch_N1/a_63_n700#" "top_switch_P1/a_63_n797#" 21.1969
+cap "top_switch_N1/a_63_n700#" "top_switch_P2/a_111_n700#" -2.27374e-13
+cap "top_switch_N1/a_n81_n788#" "top_switch_N1/a_n33_n700#" 0.547286
+cap "top_switch_N1/a_n81_n788#" "top_switch_P1/a_63_n797#" -14.5428
+cap "top_switch_N1/a_n81_n788#" "top_switch_P2/a_111_n700#" 144.655
+cap "top_switch_N1/a_n33_n700#" "top_switch_P1/a_63_n797#" 0.00793211
+cap "top_switch_P1/a_63_n797#" "top_switch_P2/a_111_n700#" 170.787
+merge "top_switch_N1/a_n227_n874#" "top_switch_P1/VSUBS" -1202.01 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2688 -340 0 0 0 0 0 0 0 0 0 0
+merge "top_switch_P1/VSUBS" "top_switch_P2/VSUBS"
+merge "top_switch_P2/VSUBS" "top_switch_N2/a_n227_n874#"
+merge "top_switch_N2/a_n227_n874#" "VSUBS"
+merge "VSUBS" "vss"
+merge "top_switch_N1/a_n81_n788#" "top_switch_N1/a_15_722#" -1062.85 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -10672 -832 0 0 0 0 0 0 0 0 0 0
+merge "top_switch_N1/a_15_722#" "top_switch_N2/a_n81_n788#"
+merge "top_switch_N2/a_n81_n788#" "top_switch_N2/a_15_722#"
+merge "top_switch_N2/a_15_722#" "ts"
+merge "top_switch_P2/a_111_n700#" "top_switch_P2/a_n81_n700#" -465.868 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8832 -660 0 0 0 0 0 0 0 0 0 0
+merge "top_switch_P2/a_n81_n700#" "top_switch_N2/a_n33_n700#"
+merge "top_switch_N2/a_n33_n700#" "refh"
+merge "top_switch_N1/a_63_n700#" "top_switch_N1/a_n125_n700#" -1150.93 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -23552 -1760 0 0 0 0 0 0 0 0 0 0
+merge "top_switch_N1/a_n125_n700#" "top_switch_P1/a_15_n700#"
+merge "top_switch_P1/a_15_n700#" "top_switch_P1/a_n173_n700#"
+merge "top_switch_P1/a_n173_n700#" "top_switch_P2/a_15_n700#"
+merge "top_switch_P2/a_15_n700#" "top_switch_P2/a_n173_n700#"
+merge "top_switch_P2/a_n173_n700#" "top_switch_N2/a_63_n700#"
+merge "top_switch_N2/a_63_n700#" "top_switch_N2/a_n125_n700#"
+merge "top_switch_N2/a_n125_n700#" "vcm"
+merge "top_switch_N1/a_n33_n700#" "top_switch_P1/a_111_n700#" -510.812 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8832 -660 0 0 0 0 0 0 0 0 0 0
+merge "top_switch_P1/a_111_n700#" "top_switch_P1/a_n81_n700#"
+merge "top_switch_P1/a_n81_n700#" "top"
+merge "top_switch_P1/w_n311_n919#" "top_switch_P2/w_n311_n919#" -2384.69 0 0 0 0 0 -3676 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2688 -340 0 0 0 0 0 0 0 0 0 0
+merge "top_switch_P2/w_n311_n919#" "vdd"
+merge "top_switch_P1/a_63_n797#" "top_switch_P1/a_n129_n797#" -1329.46 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16008 -1248 0 0 0 0 0 0 0 0 0 0
+merge "top_switch_P1/a_n129_n797#" "top_switch_P1/a_n33_731#"
+merge "top_switch_P1/a_n33_731#" "top_switch_P2/a_63_n797#"
+merge "top_switch_P2/a_63_n797#" "top_switch_P2/a_n129_n797#"
+merge "top_switch_P2/a_n129_n797#" "top_switch_P2/a_n33_731#"
+merge "top_switch_P2/a_n33_731#" "ts_n"

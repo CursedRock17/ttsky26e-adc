@@ -1,0 +1,125 @@
+timestamp 1796061980
+version 8.3
+tech sky130A
+style ngspice()
+scale 1000 1 500000
+resistclasses 4400000 2200000 950000 3050000 120000 197000 114000 191000 120000 197000 114000 191000 48200 319800 2000000 48200 48200 12800 125 125 47 47 29 5
+use cref_sky130_fd_pr__nfet_01v8_ADEH8U cref_c2 1 0 3177 0 1 4902
+use cref_sky130_fd_pr__nfet_01v8_ADEH8U cref_c1 1 0 3177 0 1 2944
+use cref_sky130_fd_pr__nfet_01v8_HCRVUJ cref_c0 1 0 3606 0 1 986
+port "vss" 2 200 0 320 120 m2
+port "refh" 1 7258 5754 7378 5874 m2
+node "vss" 7 3604.51 200 0 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 920660 14424 18840 554 0 0 0 0 0 0 0 0
+node "m1_65_1995#" 6 2169.88 65 1995 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 809120 12708 0 0 0 0 0 0 0 0 0 0
+node "m1_65_3953#" 6 2169.88 65 3953 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 809120 12708 0 0 0 0 0 0 0 0 0 0
+node "refh" 55 9445.86 7258 5754 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1463478 50720 14400 480 0 0 0 0 0 0 0 0
+substrate "VSUBS" 0 0 -1073741817 -1073741817 space 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cap "m1_65_1995#" "refh" 1267.92
+cap "m1_65_3953#" "refh" 1267.92
+cap "cref_c0/a_n3563_n943#" "cref_c0/a_n829_n857#" 110.555
+cap "cref_c0/a_n3563_n943#" "cref_c0/a_29_n857#" 99.5252
+cap "cref_c0/a_1687_n831#" "cref_c0/a_1745_n857#" 108.281
+cap "cref_c0/a_3403_n831#" "cref_c0/a_2603_n857#" 99.5252
+cap "cref_c0/a_3403_n831#" "cref_c0/a_2603_n857#" 108.281
+cap "cref_c0/a_3403_n831#" "cref_c0/a_2603_n857#" -1.42777
+cap "cref_c0/a_n3563_n943#" "cref_c0/a_n829_n857#" 54.918
+cap "cref_c0/a_n3563_n943#" "cref_c1/a_n400_n857#" 98.2382
+cap "cref_c0/a_n829_n857#" "cref_c1/a_n400_n857#" 75.1475
+cap "cref_c0/a_n3563_n943#" "cref_c0/a_29_n857#" 90.017
+cap "cref_c0/a_n3563_n943#" "cref_c1/a_458_n857#" 108.418
+cap "cref_c0/a_29_n857#" "cref_c1/a_458_n857#" 84.1967
+cap "cref_c0/a_1687_n831#" "cref_c0/a_1745_n857#" 58.0952
+cap "cref_c0/a_1687_n831#" "cref_c1/a_2174_n857#" 117.576
+cap "cref_c0/a_1745_n857#" "cref_c1/a_2174_n857#" 88
+cap "cref_c0/a_3403_n831#" "cref_c0/a_2603_n857#" 90.017
+cap "cref_c0/a_3403_n831#" "cref_c1/a_2174_n857#" 108.418
+cap "cref_c0/a_2603_n857#" "cref_c1/a_2174_n857#" 84.1967
+cap "cref_c0/a_3403_n831#" "cref_c0/a_2603_n857#" 109.174
+cap "cref_c0/a_3403_n831#" "cref_c0/a_2603_n857#" 92.6083
+cap "cref_c1/a_n3134_n943#" "cref_c1/a_n400_n857#" 54.918
+cap "cref_c1/a_n3134_n943#" "cref_c2/a_n400_n857#" 98.2382
+cap "cref_c1/a_n400_n857#" "cref_c2/a_n400_n857#" 75.1475
+cap "cref_c1/a_n3134_n943#" "cref_c1/a_458_n857#" 90.017
+cap "cref_c1/a_n3134_n943#" "cref_c2/a_458_n857#" 108.418
+cap "cref_c1/a_458_n857#" "cref_c2/a_458_n857#" 84.1967
+cap "cref_c1/a_2116_n831#" "cref_c1/a_2174_n857#" 58.0952
+cap "cref_c1/a_2116_n831#" "cref_c2/a_2174_n857#" 117.576
+cap "cref_c1/a_2174_n857#" "cref_c2/a_2174_n857#" 88
+cap "cref_c1/a_2974_n831#" "cref_c1/a_2174_n857#" 90.017
+cap "cref_c1/a_2974_n831#" "cref_c2/a_2174_n857#" 108.418
+cap "cref_c1/a_2174_n857#" "cref_c2/a_2174_n857#" 84.1967
+cap "cref_c0/a_2603_n857#" "cref_c1/a_2974_n831#" 150.388
+cap "cref_c0/a_2603_n857#" "cref_c1/a_2974_n831#" 21.687
+cap "cref_c2/a_n3134_n943#" "cref_c2/a_n400_n857#" -2.27374e-13
+cap "cref_c1/a_2174_n857#" "cref_c2/a_2974_n831#" 29.4692
+cap "cref_c1/a_2174_n857#" "cref_c2/a_2974_n831#" 29.003
+cap "cref_c2/a_n3134_n943#" "cref_c2/a_n458_n831#" -0.807517
+cap "cref_c2/a_n3134_n943#" "cref_c2/a_n400_n857#" 4.48892
+cap "cref_c2/a_n458_n831#" "cref_c2/a_n400_n857#" 28.5256
+cap "cref_c2/a_n3134_n943#" "cref_c2/a_400_n831#" -1.61503
+cap "cref_c2/a_n3134_n943#" "cref_c2/a_458_n857#" 8.96116
+cap "cref_c2/a_400_n831#" "cref_c2/a_458_n857#" 57.0512
+cap "cref_c2/a_2174_n857#" "cref_c2/a_n3134_n943#" 4.48058
+cap "cref_c2/a_2174_n857#" "cref_c2/a_2116_n831#" 28.5256
+cap "cref_c2/a_n3134_n943#" "cref_c2/a_2116_n831#" -0.807517
+cap "cref_c2/a_2174_n857#" "cref_c2/a_n3134_n943#" 8.96116
+cap "cref_c2/a_2174_n857#" "cref_c2/a_2974_n831#" 57.0512
+cap "cref_c2/a_n3134_n943#" "cref_c2/a_2974_n831#" -1.61503
+cap "cref_c2/a_2174_n857#" "cref_c2/a_n3134_n943#" 40.5265
+cap "cref_c2/a_2174_n857#" "cref_c2/a_2974_n831#" 29.9392
+cap "cref_c2/a_n3134_n943#" "cref_c2/a_2974_n831#" -0.807517
+cap "cref_c2/a_2174_n857#" "cref_c2/a_n3134_n943#" 0.963819
+cap "cref_c2/a_2174_n857#" "cref_c2/a_2974_n831#" 1.43006
+merge "cref_c2/a_2974_n831#" "cref_c2/a_2116_n831#" -14526.2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -912180 -42236 0 0 0 0 0 0 0 0 0 0
+merge "cref_c2/a_2116_n831#" "cref_c2/a_1258_n831#"
+merge "cref_c2/a_1258_n831#" "cref_c2/a_400_n831#"
+merge "cref_c2/a_400_n831#" "cref_c2/a_n3134_n943#"
+merge "cref_c2/a_n3134_n943#" "cref_c2/a_n458_n831#"
+merge "cref_c2/a_n458_n831#" "cref_c2/a_n1316_n831#"
+merge "cref_c2/a_n1316_n831#" "cref_c2/a_n2174_n831#"
+merge "cref_c2/a_n2174_n831#" "cref_c2/a_n3032_n831#"
+merge "cref_c2/a_n3032_n831#" "m1_65_3953#"
+merge "m1_65_3953#" "cref_c0/a_3403_n831#"
+merge "cref_c0/a_3403_n831#" "cref_c0/a_2545_n831#"
+merge "cref_c0/a_2545_n831#" "cref_c1/a_2974_n831#"
+merge "cref_c1/a_2974_n831#" "cref_c0/a_1687_n831#"
+merge "cref_c0/a_1687_n831#" "cref_c0/a_829_n831#"
+merge "cref_c0/a_829_n831#" "cref_c1/a_2116_n831#"
+merge "cref_c1/a_2116_n831#" "cref_c1/a_1258_n831#"
+merge "cref_c1/a_1258_n831#" "cref_c0/a_n29_n831#"
+merge "cref_c0/a_n29_n831#" "cref_c1/a_400_n831#"
+merge "cref_c1/a_400_n831#" "cref_c0/a_n3563_n943#"
+merge "cref_c0/a_n3563_n943#" "cref_c0/a_n887_n831#"
+merge "cref_c0/a_n887_n831#" "cref_c0/a_n1745_n831#"
+merge "cref_c0/a_n1745_n831#" "cref_c0/a_n2603_n831#"
+merge "cref_c0/a_n2603_n831#" "cref_c0/a_n3461_n831#"
+merge "cref_c0/a_n3461_n831#" "vss"
+merge "vss" "cref_c1/a_n3134_n943#"
+merge "cref_c1/a_n3134_n943#" "VSUBS"
+merge "VSUBS" "cref_c1/a_n458_n831#"
+merge "cref_c1/a_n458_n831#" "cref_c1/a_n1316_n831#"
+merge "cref_c1/a_n1316_n831#" "cref_c1/a_n2174_n831#"
+merge "cref_c1/a_n2174_n831#" "cref_c1/a_n3032_n831#"
+merge "cref_c1/a_n3032_n831#" "m1_65_1995#"
+merge "cref_c2/a_2174_n857#" "cref_c2/a_1316_n857#" -10537.2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1013930 -40796 -14400 -480 0 0 0 0 0 0 0 0
+merge "cref_c2/a_1316_n857#" "cref_c2/a_458_n857#"
+merge "cref_c2/a_458_n857#" "cref_c2/a_n400_n857#"
+merge "cref_c2/a_n400_n857#" "cref_c2/a_n1258_n857#"
+merge "cref_c2/a_n1258_n857#" "cref_c2/a_n2116_n857#"
+merge "cref_c2/a_n2116_n857#" "cref_c2/a_n2974_n857#"
+merge "cref_c2/a_n2974_n857#" "cref_c1/a_2174_n857#"
+merge "cref_c1/a_2174_n857#" "cref_c1/a_1316_n857#"
+merge "cref_c1/a_1316_n857#" "cref_c1/a_458_n857#"
+merge "cref_c1/a_458_n857#" "cref_c1/a_n400_n857#"
+merge "cref_c1/a_n400_n857#" "cref_c1/a_n1258_n857#"
+merge "cref_c1/a_n1258_n857#" "cref_c1/a_n2116_n857#"
+merge "cref_c1/a_n2116_n857#" "cref_c1/a_n2974_n857#"
+merge "cref_c1/a_n2974_n857#" "cref_c0/a_2603_n857#"
+merge "cref_c0/a_2603_n857#" "cref_c0/a_1745_n857#"
+merge "cref_c0/a_1745_n857#" "cref_c0/a_887_n857#"
+merge "cref_c0/a_887_n857#" "cref_c0/a_29_n857#"
+merge "cref_c0/a_29_n857#" "cref_c0/a_n829_n857#"
+merge "cref_c0/a_n829_n857#" "cref_c0/a_n1687_n857#"
+merge "cref_c0/a_n1687_n857#" "cref_c0/a_n2545_n857#"
+merge "cref_c0/a_n2545_n857#" "cref_c0/a_n3403_n857#"
+merge "cref_c0/a_n3403_n857#" "refh"

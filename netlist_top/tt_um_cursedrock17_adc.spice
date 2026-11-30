@@ -1,0 +1,42 @@
+* tt_um_cursedrock17_adc: top-level LVS reference (layout hierarchy: sar_digital
+* macro + analog blocks placed directly in the top cell; no sar_analog level).
+* Nets follow netlist/sar_analog.spice. VIN = ua[0], VREF = ua[1].
+* Std cells: $PDK_ROOT/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice
+* (loaded by mag/lvs/top_lvs.tcl). sar_digital.spice here = digital/macro/
+* sar_digital.spice minus its empty black-box std-cell entries.
+.include sar_digital.spice
+.include ../netlist/comparator.spice
+.include ../netlist/cdac_slice.spice
+.include ../netlist/cdac_array.spice
+.include ../netlist/top_switch.spice
+.include ../netlist/cref.spice
+.include ../netlist/vcm_gen.spice
+.include ../netlist/phase_gen.spice
+
+.subckt tt_um_cursedrock17_adc clk ena rst_n
++ ui_in[0] ui_in[1] ui_in[2] ui_in[3] ui_in[4] ui_in[5] ui_in[6] ui_in[7]
++ uio_in[0] uio_in[1] uio_in[2] uio_in[3] uio_in[4] uio_in[5] uio_in[6] uio_in[7]
++ uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] uo_out[7]
++ uio_out[0] uio_out[1] uio_out[2] uio_out[3] uio_out[4] uio_out[5] uio_out[6] uio_out[7]
++ uio_oe[0] uio_oe[1] uio_oe[2] uio_oe[3] uio_oe[4] uio_oe[5] uio_oe[6] uio_oe[7]
++ ua[0] ua[1] ua[2] ua[3] ua[4] ua[5] ua[6] ua[7] VDPWR VGND
+Xdig VGND VDPWR clk cmp cmp_clk d0 d1 d2 d3 d4 d5 d6 d7 rst_n sample ui_in[0] ui_in[1]
++ uio_oe[0] uio_oe[1] uio_oe[2] uio_oe[3] uio_oe[4] uio_oe[5] uio_oe[6] uio_oe[7]
++ uio_out[0] uio_out[1] uio_out[2] uio_out[3] uio_out[4] uio_out[5] uio_out[6] uio_out[7]
++ uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] uo_out[7] sar_digital
+Xph  sample cmp_clk ts ts_n sb sb_n clk_c VDPWR VGND phase_gen
+Xvcm vcm VDPWR VGND vcm_gen
+Xsw  vcm ts ts_n top refh VDPWR VGND top_switch
+Xcr  refh VGND cref
+Xs7  ua[0] ua[1] d7  sb sb_n b7 VDPWR VGND cdac_slice
+Xs6  ua[0] ua[1] d6  sb sb_n b6 VDPWR VGND cdac_slice
+Xs5  ua[0] ua[1] d5  sb sb_n b5 VDPWR VGND cdac_slice
+Xs4  ua[0] ua[1] d4  sb sb_n b4 VDPWR VGND cdac_slice
+Xs3  ua[0] ua[1] d3  sb sb_n b3 VDPWR VGND cdac_slice
+Xs2  ua[0] ua[1] d2  sb sb_n b2 VDPWR VGND cdac_slice
+Xs1  ua[0] ua[1] d1  sb sb_n b1 VDPWR VGND cdac_slice
+Xs0  ua[0] ua[1] d0  sb sb_n b0 VDPWR VGND cdac_slice
+Xsd  ua[0] ua[1] VGND sb sb_n bd VDPWR VGND cdac_slice
+Xarr top b7 b6 b5 b4 b3 b2 b1 b0 bd VGND cdac_array
+Xcmp refh top clk_c cmp cmpb VDPWR VGND comparator
+.ends tt_um_cursedrock17_adc

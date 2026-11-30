@@ -2,9 +2,10 @@
 *   c0 = capm (met4 side) = top plate = comparator node; c1 = met3 bottom plate
 *   b7..b0: 128..1 units, bd: 1 dummy unit that also samples VIN
 *   Layout: 16x16 common centroid plus a ring of edge dummies (top and bottom
-*   of the edge dummies tied to vss, so they are not part of this netlist).
+*   of the edge dummies tied to vss). The 68 edge dummies are XCdm below, so
+*   the subckt has a 11th port vss (added for layout LVS, mag/cdac_array.mag).
 * docs/architecture.md, block 2
-.subckt cdac_array top b7 b6 b5 b4 b3 b2 b1 b0 bd
+.subckt cdac_array top b7 b6 b5 b4 b3 b2 b1 b0 bd vss
 XC7 top b7 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=128 m=128
 XC6 top b6 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=64 m=64
 XC5 top b5 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=32 m=32
@@ -14,4 +15,5 @@ XC2 top b2 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=4 m=4
 XC1 top b1 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=2 m=2
 XC0 top b0 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=1 m=1
 XCd top bd sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=1 m=1
+XCdm vss vss sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=68 m=68
 .ends cdac_array

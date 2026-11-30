@@ -1,0 +1,22 @@
+* NGSPICE file created from top_switch.ext - technology: sky130A
+
+.subckt top_switch_sky130_fd_pr__pfet_01v8_87DYG9 a_n173_n700# a_15_n700# a_111_n700#
++ a_n129_n797# a_63_n797# a_n81_n700# a_n33_731# w_n311_n919#
+X0 a_111_n700# a_63_n797# a_15_n700# w_n311_n919# sky130_fd_pr__pfet_01v8 ad=2.17 pd=14.62 as=1.155 ps=7.33 w=7 l=0.15
+X1 a_n81_n700# a_n129_n797# a_n173_n700# w_n311_n919# sky130_fd_pr__pfet_01v8 ad=1.155 pd=7.33 as=2.17 ps=14.62 w=7 l=0.15
+X2 a_15_n700# a_n33_731# a_n81_n700# w_n311_n919# sky130_fd_pr__pfet_01v8 ad=1.155 pd=7.33 as=1.155 ps=7.33 w=7 l=0.15
+.ends
+
+.subckt top_switch_sky130_fd_pr__nfet_01v8_ZQVUSJ a_15_722# a_n227_n874# a_n125_n700#
++ a_n81_n788# a_63_n700# a_n33_n700#
+X0 a_63_n700# a_15_722# a_n33_n700# a_n227_n874# sky130_fd_pr__nfet_01v8 ad=2.17 pd=14.62 as=1.155 ps=7.33 w=7 l=0.15
+X1 a_n33_n700# a_n81_n788# a_n125_n700# a_n227_n874# sky130_fd_pr__nfet_01v8 ad=1.155 pd=7.33 as=2.17 ps=14.62 w=7 l=0.15
+.ends
+
+.subckt top_switch ts ts_n vss vdd vcm top refh
+Xtop_switch_P1 vcm vcm top ts_n ts_n top ts_n vdd top_switch_sky130_fd_pr__pfet_01v8_87DYG9
+Xtop_switch_P2 vcm vcm refh ts_n ts_n refh ts_n vdd top_switch_sky130_fd_pr__pfet_01v8_87DYG9
+Xtop_switch_N1 ts vss vcm ts vcm top top_switch_sky130_fd_pr__nfet_01v8_ZQVUSJ
+Xtop_switch_N2 ts vss vcm ts vcm refh top_switch_sky130_fd_pr__nfet_01v8_ZQVUSJ
+.ends
+

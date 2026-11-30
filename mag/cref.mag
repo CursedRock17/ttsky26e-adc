@@ -1,0 +1,50 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1796061980
+<< metal1 >>
+rect 7258 5864 7378 5874
+rect 7258 5764 7268 5864
+rect 7368 5764 7378 5864
+rect 7258 5749 7378 5764
+rect 207 5703 7378 5749
+rect 65 3953 6289 4083
+rect 7258 3791 7378 5703
+rect 207 3745 7378 3791
+rect 65 1995 6289 2125
+rect 7258 1833 7378 3745
+rect 207 1787 7378 1833
+rect 65 147 7147 167
+rect 65 47 210 147
+rect 310 47 7147 147
+rect 65 37 7147 47
+<< via1 >>
+rect 7268 5764 7368 5864
+rect 210 47 310 147
+<< metal2 >>
+rect 7258 5864 7378 5874
+rect 7258 5764 7268 5864
+rect 7368 5764 7378 5864
+rect 7258 5754 7378 5764
+rect 200 147 320 157
+rect 200 47 210 147
+rect 310 47 320 147
+rect 200 0 320 47
+use cref_sky130_fd_pr__nfet_01v8_HCRVUJ  cref_c0
+timestamp 1796061980
+transform 1 0 3606 0 1 986
+box -3599 -979 3599 979
+use cref_sky130_fd_pr__nfet_01v8_ADEH8U  cref_c1
+timestamp 1796061980
+transform 1 0 3177 0 1 2944
+box -3170 -979 3170 979
+use cref_sky130_fd_pr__nfet_01v8_ADEH8U  cref_c2
+timestamp 1796061980
+transform 1 0 3177 0 1 4902
+box -3170 -979 3170 979
+<< labels >>
+rlabel metal2 7258 5754 7378 5874 0 refh
+port 1 nsew signal bidirectional
+rlabel metal2 200 0 320 120 0 vss
+port 2 nsew signal bidirectional
+<< end >>

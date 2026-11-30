@@ -1,0 +1,88 @@
+* NGSPICE file created from comparator.ext - technology: sky130A
+
+.subckt comparator_sky130_fd_pr__pfet_01v8_THTPMS a_n73_n64# a_n33_n161# a_15_n64#
++ w_n211_n284#
+X0 a_15_n64# a_n33_n161# a_n73_n64# w_n211_n284# sky130_fd_pr__pfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+.ends
+
+.subckt comparator_sky130_fd_pr__res_xhigh_po_0p35_2BRFM3 a_n35_n1416# a_n35_984#
++ a_n165_n1546#
+X0 a_n35_984# a_n35_n1416# a_n165_n1546# sky130_fd_pr__res_xhigh_po_0p35 l=10
+.ends
+
+.subckt sky130_fd_sc_hd__nor2_1 A B VGND VNB VPB VPWR Y
+X0 VPWR A a_109_297# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.105 ps=1.21 w=1 l=0.15
+X1 VGND A Y VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.08775 ps=0.92 w=0.65 l=0.15
+X2 a_109_297# B Y VPB sky130_fd_pr__pfet_01v8_hvt ad=0.105 pd=1.21 as=0.26 ps=2.52 w=1 l=0.15
+X3 Y B VGND VNB sky130_fd_pr__nfet_01v8 ad=0.08775 pd=0.92 as=0.169 ps=1.82 w=0.65 l=0.15
+.ends
+
+.subckt comparator_sky130_fd_pr__nfet_01v8_9Z3DFV a_100_n169# a_n260_n343# a_n158_n169#
++ a_n100_n257#
+X0 a_100_n169# a_n100_n257# a_n158_n169# a_n260_n343# sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=1
+.ends
+
+.subckt comparator_sky130_fd_pr__nfet_01v8_PLPCMZ a_50_n169# a_n210_n343# a_n108_n169#
++ a_n50_n257#
+X0 a_50_n169# a_n50_n257# a_n108_n169# a_n210_n343# sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.5
+.ends
+
+.subckt comparator_sky130_fd_pr__pfet_01v8_8CNT7N a_50_n364# w_n246_n584# a_n108_n364#
++ a_n50_n461#
+X0 a_50_n364# a_n50_n461# a_n108_n364# w_n246_n584# sky130_fd_pr__pfet_01v8 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.5
+.ends
+
+.subckt comparator_sky130_fd_pr__nfet_01v8_269PGC a_n33_n257# a_n73_n169# a_15_n169#
++ a_n175_n343#
+X0 a_15_n169# a_n33_n257# a_n73_n169# a_n175_n343# sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+.ends
+
+.subckt comparator_sky130_fd_pr__pfet_01v8_A77CTW a_n73_n14# a_n33_n111# a_15_n14#
++ w_n211_n234#
+X0 a_15_n14# a_n33_n111# a_n73_n14# w_n211_n234# sky130_fd_pr__pfet_01v8 ad=0.145 pd=1.58 as=0.145 ps=1.58 w=0.5 l=0.15
+.ends
+
+.subckt sky130_fd_sc_hd__inv_1 A VGND VNB VPB VPWR Y
+X0 Y A VGND VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.169 ps=1.82 w=0.65 l=0.15
+X1 Y A VPWR VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.26 ps=2.52 w=1 l=0.15
+.ends
+
+.subckt comparator_sky130_fd_pr__nfet_01v8_TQHXDZ a_n73_n69# a_n175_n243# a_n33_n157#
++ a_15_n69#
+X0 a_15_n69# a_n33_n157# a_n73_n69# a_n175_n243# sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+.ends
+
+.subckt comparator inp inn clk out outb vdd vss
+Xcomparator_XM6 vdd sky130_fd_sc_hd__inv_1_0/A sky130_fd_sc_hd__inv_1_1/A vdd comparator_sky130_fd_pr__pfet_01v8_THTPMS
+Xcomparator_XRb m1_235_1560# vdd vss comparator_sky130_fd_pr__res_xhigh_po_0p35_2BRFM3
+Xsky130_fd_sc_hd__nor2_1_0 sky130_fd_sc_hd__inv_1_1/Y outb vss vss vdd vdd out sky130_fd_sc_hd__nor2_1
+Xsky130_fd_sc_hd__nor2_1_1 sky130_fd_sc_hd__inv_1_0/Y out vss vss vdd vdd outb sky130_fd_sc_hd__nor2_1
+Xcomparator_XMtp m1_1613_1758# vss vss m1_235_1560# comparator_sky130_fd_pr__nfet_01v8_9Z3DFV
+Xcomparator_XMa2a m1_2717_1758# vss m1_1613_1758# inn comparator_sky130_fd_pr__nfet_01v8_PLPCMZ
+Xcomparator_XMb m1_235_1560# vss vss m1_235_1560# comparator_sky130_fd_pr__nfet_01v8_9Z3DFV
+Xcomparator_XMa2b m1_2717_1758# vss m1_1613_1758# inn comparator_sky130_fd_pr__nfet_01v8_PLPCMZ
+Xcomparator_XMa1a m1_2165_1758# vss m1_1613_1758# inp comparator_sky130_fd_pr__nfet_01v8_PLPCMZ
+Xcomparator_XMa1b m1_2165_1758# vss m1_1613_1758# inp comparator_sky130_fd_pr__nfet_01v8_PLPCMZ
+Xcomparator_XM2a m1_5407_1758# vss m1_4303_1758# m1_2165_1758# comparator_sky130_fd_pr__nfet_01v8_PLPCMZ
+Xcomparator_XM2b m1_5407_1758# vss m1_4303_1758# m1_2165_1758# comparator_sky130_fd_pr__nfet_01v8_PLPCMZ
+Xcomparator_XM1a m1_4855_1758# vss m1_4303_1758# m1_2717_1758# comparator_sky130_fd_pr__nfet_01v8_PLPCMZ
+Xcomparator_XMl1 m1_2165_1758# vdd vdd m1_2165_1758# comparator_sky130_fd_pr__pfet_01v8_8CNT7N
+Xcomparator_XM1b m1_4855_1758# vss m1_4303_1758# m1_2717_1758# comparator_sky130_fd_pr__nfet_01v8_PLPCMZ
+Xcomparator_XMl2 m1_2717_1758# vdd vdd m1_2717_1758# comparator_sky130_fd_pr__pfet_01v8_8CNT7N
+Xcomparator_XR1 vdd clk sky130_fd_sc_hd__inv_1_0/A vdd comparator_sky130_fd_pr__pfet_01v8_THTPMS
+Xcomparator_XR2 vdd clk sky130_fd_sc_hd__inv_1_1/A vdd comparator_sky130_fd_pr__pfet_01v8_THTPMS
+Xcomparator_XMtb clk vss m1_4303_1758# vss comparator_sky130_fd_pr__nfet_01v8_269PGC
+Xcomparator_XMta clk vss m1_4303_1758# vss comparator_sky130_fd_pr__nfet_01v8_269PGC
+Xcomparator_XR3 vdd clk m1_4855_1758# vdd comparator_sky130_fd_pr__pfet_01v8_A77CTW
+Xcomparator_XR4 vdd clk m1_5407_1758# vdd comparator_sky130_fd_pr__pfet_01v8_A77CTW
+Xsky130_fd_sc_hd__inv_1_0 sky130_fd_sc_hd__inv_1_0/A vss vss vdd vdd sky130_fd_sc_hd__inv_1_0/Y
++ sky130_fd_sc_hd__inv_1
+Xsky130_fd_sc_hd__inv_1_1 sky130_fd_sc_hd__inv_1_1/A vss vss vdd vdd sky130_fd_sc_hd__inv_1_1/Y
++ sky130_fd_sc_hd__inv_1
+Xcomparator_XM3 m1_4855_1758# vss sky130_fd_sc_hd__inv_1_1/A sky130_fd_sc_hd__inv_1_0/A
++ comparator_sky130_fd_pr__nfet_01v8_TQHXDZ
+Xcomparator_XM4 m1_5407_1758# vss sky130_fd_sc_hd__inv_1_0/A sky130_fd_sc_hd__inv_1_1/A
++ comparator_sky130_fd_pr__nfet_01v8_TQHXDZ
+Xcomparator_XM5 vdd sky130_fd_sc_hd__inv_1_1/A sky130_fd_sc_hd__inv_1_0/A vdd comparator_sky130_fd_pr__pfet_01v8_THTPMS
+.ends
+

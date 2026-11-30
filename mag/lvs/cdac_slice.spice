@@ -1,0 +1,41 @@
+* NGSPICE file created from cdac_slice.ext - technology: sky130A
+
+.subckt sky130_fd_sc_hd__nor2_1 A B VGND VNB VPB VPWR Y
+X0 VPWR A a_109_297# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.105 ps=1.21 w=1 l=0.15
+X1 VGND A Y VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.08775 ps=0.92 w=0.65 l=0.15
+X2 a_109_297# B Y VPB sky130_fd_pr__pfet_01v8_hvt ad=0.105 pd=1.21 as=0.26 ps=2.52 w=1 l=0.15
+X3 Y B VGND VNB sky130_fd_pr__nfet_01v8 ad=0.08775 pd=0.92 as=0.169 ps=1.82 w=0.65 l=0.15
+.ends
+
+.subckt cdac_slice_sky130_fd_pr__nfet_01v8_888S54 a_n260_n274# a_100_n100# a_n158_n100#
++ a_n100_n188#
+X0 a_100_n100# a_n100_n188# a_n158_n100# a_n260_n274# sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=1
+.ends
+
+.subckt cdac_slice_sky130_fd_pr__nfet_01v8_EVHJCH a_15_n500# a_n175_n674# a_n73_n500#
++ a_n33_n588#
+X0 a_15_n500# a_n33_n588# a_n73_n500# a_n175_n674# sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.58 as=1.45 ps=10.58 w=5 l=0.15
+.ends
+
+.subckt cdac_slice_sky130_fd_pr__pfet_01v8_PPJX9J a_15_n800# w_n211_n1019# a_n33_n897#
++ a_n73_n800#
+X0 a_15_n800# a_n33_n897# a_n73_n800# w_n211_n1019# sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=0.15
+.ends
+
+.subckt sky130_fd_sc_hd__nand2_1 A B VGND VNB VPB VPWR Y
+X0 VPWR A Y VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.135 ps=1.27 w=1 l=0.15
+X1 Y A a_113_47# VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.08775 ps=0.92 w=0.65 l=0.15
+X2 a_113_47# B VGND VNB sky130_fd_pr__nfet_01v8 ad=0.08775 pd=0.92 as=0.169 ps=1.82 w=0.65 l=0.15
+X3 Y B VPWR VPB sky130_fd_pr__pfet_01v8_hvt ad=0.135 pd=1.27 as=0.26 ps=2.52 w=1 l=0.15
+.ends
+
+.subckt cdac_slice vin sb vss sb_n vdd vref bp d
+Xsky130_fd_sc_hd__nor2_1_0 d sb vss vss vdd vdd sky130_fd_sc_hd__nor2_1_0/Y sky130_fd_sc_hd__nor2_1
+Xcdac_slice_pd vss vss bp sky130_fd_sc_hd__nor2_1_0/Y cdac_slice_sky130_fd_pr__nfet_01v8_888S54
+Xcdac_slice_tn vin vss bp sb cdac_slice_sky130_fd_pr__nfet_01v8_EVHJCH
+Xcdac_slice_tp0 vin vdd sb_n bp cdac_slice_sky130_fd_pr__pfet_01v8_PPJX9J
+Xcdac_slice_tp1 vin vdd sb_n bp cdac_slice_sky130_fd_pr__pfet_01v8_PPJX9J
+Xsky130_fd_sc_hd__nand2_1_0 d sb_n vss vss vdd vdd sky130_fd_sc_hd__nand2_1_0/Y sky130_fd_sc_hd__nand2_1
+Xcdac_slice_pu vref vdd sky130_fd_sc_hd__nand2_1_0/Y bp cdac_slice_sky130_fd_pr__pfet_01v8_PPJX9J
+.ends
+

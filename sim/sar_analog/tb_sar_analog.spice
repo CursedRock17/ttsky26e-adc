@@ -19,9 +19,17 @@
 *                = gain error + INL between the two points.
 *   lsb_a_mv     residue step 07 -> 08 divided by k (ideal 7.03 mV)
 *   msb_settle   residue 30 ns after the 00 -> 80 step minus final, at the input
+*   msb_fall     residue 70 ns after the 80 -> 07 step (b7 falls through its
+*                slew-limited pull-down) minus final, at the input
 *   cmp_*        comparator decisions (1 = VIN above DAC): 07 -> 1, 08 -> 0,
 *                F8 -> 1, F9 -> 0
 *   refh_a/b     held reference; must be back near 0.9 V after a full-scale step
+*   top_min      lowest top plate in the release of sample B (code 80 with
+*                VIN = 1.75 V: the MSB pull-up holds against all the other
+*                pull-downs); must stay above -0.2 V (open item 1)
+*   top_max      highest top plate after the 00 -> 80 step of sample A (the
+*                mirror case: the other pull-downs hold against b7's pull-up);
+*                must stay below 2.1 V
 
 .include ../common/corner.spice
 .include ../../netlist/sar_analog.spice
@@ -72,6 +80,7 @@ Cl  cmp 0 5f
   meas tran r80a  find res at=1090n
   meas tran r80e  find res at=830n
   meas tran r07a  find res at=1290n
+  meas tran r07e  find res at=1170n
   meas tran r08a  find res at=1590n
   meas tran r80b  find res at=2490n
   meas tran rf8b  find res at=2690n
@@ -82,6 +91,11 @@ Cl  cmp 0 5f
   meas tran cmp_f9 find v(cmp) at=3095n
   meas tran refh_a find v(refh) at=790n
   meas tran refh_b find v(refh) at=2490n
+  * top-plate excursions right after a full-scale bottom-plate step: below
+  * about -0.4 V the top switch's n+ drain conducts (open item 1), above
+  * about 2.3 V its p+ drain does
+  meas tran top_min min v(top) from=2200n to=2600n
+  meas tran top_max max v(top) from=800n to=1100n
   let k = (r80a - r00a) / 0.9
   let lsb = 1.8 / 256
   let vin_a = (7 - r07a / (r08a - r07a)) * lsb
@@ -90,11 +104,14 @@ Cl  cmp 0 5f
   let eb_mv = (vin_b - 1.75) * 1000
   let lsb_a_mv = (r08a - r07a) / k * 1000
   let msb_settle_mv = (r80e - r80a) / k * 1000
-  print k ea_mv eb_mv lsb_a_mv msb_settle_mv
+  let msb_fall_mv = (r07e - r07a) / k * 1000
+  print k ea_mv eb_mv lsb_a_mv msb_settle_mv msb_fall_mv top_min top_max
   * pass: threshold errors within 4 LSB (offset), their difference within
-  * 0.5 LSB, LSB step within 10 %, MSB step settled to 0.5 LSB in 30 ns,
-  * right comparator decisions, refh back within 50 mV of 0.9 V
-  let pass = (abs(ea_mv - eb_mv) lt 3.5) and (abs(ea_mv) lt 28) and (abs(eb_mv) lt 28) and (abs(lsb_a_mv - 7.03) lt 0.7) and (abs(msb_settle_mv) lt 3.5) and (cmp_07 gt 1.5) and (cmp_08 lt 0.3) and (cmp_f8 gt 1.5) and (cmp_f9 lt 0.3) and (abs(refh_a - 0.9) lt 0.05) and (abs(refh_b - 0.9) lt 0.05)
+  * 0.5 LSB, LSB step within 10 %, MSB step settled to 0.5 LSB in 30 ns
+  * (rising) and 70 ns (falling),
+  * right comparator decisions, refh back within 50 mV of 0.9 V,
+  * top plate inside -0.2 .. 2.1 V during the full-scale steps
+  let pass = (abs(ea_mv - eb_mv) lt 3.5) and (abs(ea_mv) lt 28) and (abs(eb_mv) lt 28) and (abs(lsb_a_mv - 7.03) lt 0.7) and (abs(msb_settle_mv) lt 3.5) and (abs(msb_fall_mv) lt 3.5) and (cmp_07 gt 1.5) and (cmp_08 lt 0.3) and (cmp_f8 gt 1.5) and (cmp_f9 lt 0.3) and (abs(refh_a - 0.9) lt 0.05) and (abs(refh_b - 0.9) lt 0.05) and (top_min gt -0.2) and (top_max lt 2.1)
   print pass
 .endc
 

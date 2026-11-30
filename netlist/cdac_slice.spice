@@ -1,13 +1,24 @@
 * cdac_slice: bottom-plate switch for one bit group of the CDAC
 *   bp = sb ? vin : (d ? vref : vss)
 * Same size for all 9 slices (b7..b0 + dummy). docs/architecture.md, block 3
+*
+* Reference switches (docs/architecture.md open item 1, fixed): on release
+* from sampling with VIN near VREF, b7's pull-up has to hold b7 at VREF while
+* the pull-downs of all the other slices drag the other half of the array
+* down through the top plate. With fast 1/0.15 pull-downs (~70 Ohm all
+* together) against a 2/0.15 pull-up the top plate fell to -0.50 V at sf and
+* the top switch's n+ drain leaked 64 fC (-13.4 mV threshold error).
+* Now the pull-down is a long-channel 1/1 nfet (slew-limited: b6 takes
+* ~10-20 ns to swing) and the pull-up is 4x wider (8/0.15), so b7 sags less
+* than ~0.3 V and the top plate stays above +0.06 V (sim/sar_analog top_min).
+* The pull-down still settles a full-scale b7 step to 0.5 LSB in < 70 ns at ss.
 .subckt cdac_slice vin vref d sb sb_n bp vdd vss
 * VIN transmission gate (sampling); single fingers, see top_switch.spice
 XTn  vin sb   bp vss sky130_fd_pr__nfet_01v8 L=0.15 W=5 nf=1 m=1
 XTp  vin sb_n bp vdd sky130_fd_pr__pfet_01v8 L=0.15 W=8 nf=1 m=2
 * reference switches
-XPu  bp  pg vref vdd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1
-XPd  bp  ng vss  vss sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1
+XPu  bp  pg vref vdd sky130_fd_pr__pfet_01v8 L=0.15 W=8 nf=1
+XPd  bp  ng vss  vss sky130_fd_pr__nfet_01v8 L=1 W=1 nf=1
 * pg = NAND(d, sb_n): low only when d=1 and not sampling
 * ng = NOR(d, sb):    high only when d=0 and not sampling
 Xg1  d sb_n vss vss vdd vdd pg sky130_fd_sc_hd__nand2_1

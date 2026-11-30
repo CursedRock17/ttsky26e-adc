@@ -23,6 +23,6 @@ Xs2  vin vref d2  sb sb_n b2 vdd vss cdac_slice
 Xs1  vin vref d1  sb sb_n b1 vdd vss cdac_slice
 Xs0  vin vref d0  sb sb_n b0 vdd vss cdac_slice
 Xsd  vin vref vss sb sb_n bd vdd vss cdac_slice
-Xarr top b7 b6 b5 b4 b3 b2 b1 b0 bd cdac_array
+Xarr top b7 b6 b5 b4 b3 b2 b1 b0 bd vss cdac_array
 Xcmp refh top clk_c cmp cmpb vdd vss comparator
 .ends sar_analog

@@ -1,0 +1,27 @@
+timestamp 1796062376
+version 8.3
+tech sky130A
+style ngspice()
+scale 1000 1 500000
+resistclasses 4400000 2200000 950000 3050000 120000 197000 114000 191000 120000 197000 114000 191000 48200 319800 2000000 48200 48200 12800 125 125 47 47 29 5
+parameters sky130_fd_pr__nfet_01v8 l=l w=w a1=as p1=ps a2=ad p2=pd
+parameters sky130_fd_pr__res_xhigh_po_5p73 l=l+32
+parameters sky130_fd_pr__res_xhigh_po_2p85 l=l+32
+parameters sky130_fd_pr__res_xhigh_po_1p41 l=l+32
+parameters sky130_fd_pr__res_xhigh_po_0p69 l=l+32
+parameters sky130_fd_pr__res_xhigh_po_0p35 l=l+32
+parameters sky130_fd_pr__res_xhigh_po l=l+32 w=w
+port "vdd" 1 4760 1622 4840 1682 m3
+port "vcm" 3 3770 1950 3850 2010 m2
+port "vss" 2 4690 0 4750 60 m2
+node "a_4554_658#" 0 0 4554 658 xres 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_4072_658#" 0 0 4072 658 xres 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "vdd" 0 0 4760 1622 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "vcm" 0 0 3770 1950 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+substrate "vss" 0 0 4690 0 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+device rsubckt sky130_fd_pr__res_xhigh_po_0p35 4554 658 4555 659 l=668 "vss" "a_4554_658#" 0 0 "vcm" 70 30240,1004 "vss" 70 30240,1004
+device rsubckt sky130_fd_pr__res_xhigh_po_0p35 4072 658 4073 659 l=668 "vss" "a_4072_658#" 0 0 "vdd" 70 30240,1004 "vcm" 70 30240,1004
+device msubckt sky130_fd_pr__nfet_01v8 2830 208 2831 209 l=800 w=1600 "vss" "vcm" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 1972 208 1973 209 l=800 w=1600 "vss" "vcm" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 1114 208 1115 209 l=800 w=1600 "vss" "vcm" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 256 208 257 209 l=800 w=1600 "vss" "vcm" 1600 0 "vss" 0 0 "vss" 3200 92800,3316

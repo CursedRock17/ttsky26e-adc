@@ -1,0 +1,20 @@
+* NGSPICE file created from vcm_gen.ext - technology: sky130A
+
+.subckt vcm_gen_sky130_fd_pr__res_xhigh_po_0p35_Q4PN2K a_n165_n896# a_n35_n766# a_n35_334#
+X0 a_n35_334# a_n35_n766# a_n165_n896# sky130_fd_pr__res_xhigh_po_0p35 l=3.5
+.ends
+
+.subckt vcm_gen_sky130_fd_pr__nfet_01v8_D6KYB7 a_n1745_n831# a_n887_n831# a_n29_n831#
++ a_n1687_n857# a_1687_n831# a_829_n831# a_n1847_n943# a_n829_n857# a_887_n857# a_29_n857#
+X0 a_829_n831# a_29_n857# a_n29_n831# a_n1847_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+X1 a_1687_n831# a_887_n857# a_829_n831# a_n1847_n943# sky130_fd_pr__nfet_01v8 ad=2.32 pd=16.58 as=1.16 ps=8.29 w=8 l=4
+X2 a_n887_n831# a_n1687_n857# a_n1745_n831# a_n1847_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=2.32 ps=16.58 w=8 l=4
+X3 a_n29_n831# a_n829_n857# a_n887_n831# a_n1847_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+.ends
+
+.subckt vcm_gen vdd vss vcm
+Xvcm_gen_R1 vss vcm vdd vcm_gen_sky130_fd_pr__res_xhigh_po_0p35_Q4PN2K
+Xvcm_gen_R2 vss vss vcm vcm_gen_sky130_fd_pr__res_xhigh_po_0p35_Q4PN2K
+Xvcm_gen_Md vss vss vss vcm vss vss vss vcm vcm vcm vcm_gen_sky130_fd_pr__nfet_01v8_D6KYB7
+.ends
+

@@ -1,0 +1,35 @@
+* NGSPICE file created from cref.ext - technology: sky130A
+
+.subckt cref_sky130_fd_pr__nfet_01v8_HCRVUJ a_n1745_n831# a_n2545_n857# a_2545_n831#
++ a_n887_n831# a_2603_n857# a_n29_n831# a_n3461_n831# a_n1687_n857# a_1687_n831# a_829_n831#
++ a_1745_n857# a_n829_n857# a_887_n857# a_n2603_n831# a_n3403_n857# a_29_n857# a_3403_n831#
++ a_n3563_n943#
+X0 a_829_n831# a_29_n857# a_n29_n831# a_n3563_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+X1 a_n2603_n831# a_n3403_n857# a_n3461_n831# a_n3563_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=2.32 ps=16.58 w=8 l=4
+X2 a_1687_n831# a_887_n857# a_829_n831# a_n3563_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+X3 a_n1745_n831# a_n2545_n857# a_n2603_n831# a_n3563_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+X4 a_n887_n831# a_n1687_n857# a_n1745_n831# a_n3563_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+X5 a_3403_n831# a_2603_n857# a_2545_n831# a_n3563_n943# sky130_fd_pr__nfet_01v8 ad=2.32 pd=16.58 as=1.16 ps=8.29 w=8 l=4
+X6 a_n29_n831# a_n829_n857# a_n887_n831# a_n3563_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+X7 a_2545_n831# a_1745_n857# a_1687_n831# a_n3563_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+.ends
+
+.subckt cref_sky130_fd_pr__nfet_01v8_ADEH8U a_1258_n831# a_1316_n857# a_n2174_n831#
++ a_458_n857# a_n3134_n943# a_n2974_n857# a_400_n831# a_n1316_n831# a_2974_n831# a_n2116_n857#
++ a_n400_n857# a_2116_n831# a_n458_n831# a_2174_n857# a_n3032_n831# a_n1258_n857#
+X0 a_n458_n831# a_n1258_n857# a_n1316_n831# a_n3134_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+X1 a_2116_n831# a_1316_n857# a_1258_n831# a_n3134_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+X2 a_2974_n831# a_2174_n857# a_2116_n831# a_n3134_n943# sky130_fd_pr__nfet_01v8 ad=2.32 pd=16.58 as=1.16 ps=8.29 w=8 l=4
+X3 a_400_n831# a_n400_n857# a_n458_n831# a_n3134_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+X4 a_n2174_n831# a_n2974_n857# a_n3032_n831# a_n3134_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=2.32 ps=16.58 w=8 l=4
+X5 a_1258_n831# a_458_n857# a_400_n831# a_n3134_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+X6 a_n1316_n831# a_n2116_n857# a_n2174_n831# a_n3134_n943# sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=4
+.ends
+
+.subckt cref refh vss
+Xcref_c0 vss refh vss vss refh vss vss refh vss vss refh refh refh vss refh refh vss
++ vss cref_sky130_fd_pr__nfet_01v8_HCRVUJ
+Xcref_c1 vss refh vss refh vss refh vss vss vss refh refh vss vss refh vss refh cref_sky130_fd_pr__nfet_01v8_ADEH8U
+Xcref_c2 vss refh vss refh vss refh vss vss vss refh refh vss vss refh vss refh cref_sky130_fd_pr__nfet_01v8_ADEH8U
+.ends
+

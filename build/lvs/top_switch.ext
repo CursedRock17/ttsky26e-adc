@@ -1,0 +1,32 @@
+timestamp 1796061984
+version 8.3
+tech sky130A
+style ngspice()
+scale 1000 1 500000
+resistclasses 4400000 2200000 950000 3050000 120000 197000 114000 191000 120000 197000 114000 191000 48200 319800 2000000 48200 48200 12800 125 125 47 47 29 5
+parameters sky130_fd_pr__nfet_01v8 l=l w=w a1=as p1=ps a2=ad p2=pd
+parameters sky130_fd_pr__pfet_01v8 l=l w=w a1=as p1=ps a2=ad p2=pd
+port "refh" 7 2636 698 2716 762 m2
+port "ts_n" 2 1585 0 1665 80 m2
+port "top" 6 0 698 80 762 m2
+port "vcm" 5 0 1178 80 1242 m2
+port "ts" 1 1585 2049 1665 2129 m2
+port "vdd" 4 0 428 84 512 m3
+port "vss" 3 0 1428 84 1512 m3
+node "refh" 0 0 2636 698 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "ts_n" 0 0 1585 0 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "top" 0 0 0 698 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "vcm" 0 0 0 1178 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "ts" 0 0 1585 2049 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "vdd" 0 0 0 428 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+substrate "vss" 0 0 0 1428 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+device msubckt sky130_fd_pr__nfet_01v8 2426 270 2427 271 l=30 w=1400 "vss" "ts" 60 0 "refh" 1400 46200,1466 "vcm" 1400 86800,2924
+device msubckt sky130_fd_pr__nfet_01v8 2330 270 2331 271 l=30 w=1400 "vss" "ts" 60 0 "vcm" 1400 86800,2924 "refh" 1400 46200,1466
+device msubckt sky130_fd_pr__pfet_01v8 1780 279 1781 280 l=30 w=1400 "vdd" "ts_n" 60 0 "vcm" 1400 46200,1466 "refh" 1400 86800,2924
+device msubckt sky130_fd_pr__pfet_01v8 1684 279 1685 280 l=30 w=1400 "vdd" "ts_n" 60 0 "refh" 1400 46200,1466 "vcm" 1400 46200,1466
+device msubckt sky130_fd_pr__pfet_01v8 1588 279 1589 280 l=30 w=1400 "vdd" "ts_n" 60 0 "vcm" 1400 86800,2924 "refh" 1400 46200,1466
+device msubckt sky130_fd_pr__pfet_01v8 1158 279 1159 280 l=30 w=1400 "vdd" "ts_n" 60 0 "vcm" 1400 46200,1466 "top" 1400 86800,2924
+device msubckt sky130_fd_pr__pfet_01v8 1062 279 1063 280 l=30 w=1400 "vdd" "ts_n" 60 0 "top" 1400 46200,1466 "vcm" 1400 46200,1466
+device msubckt sky130_fd_pr__pfet_01v8 966 279 967 280 l=30 w=1400 "vdd" "ts_n" 60 0 "vcm" 1400 86800,2924 "top" 1400 46200,1466
+device msubckt sky130_fd_pr__nfet_01v8 416 270 417 271 l=30 w=1400 "vss" "ts" 60 0 "top" 1400 46200,1466 "vcm" 1400 86800,2924
+device msubckt sky130_fd_pr__nfet_01v8 320 270 321 271 l=30 w=1400 "vss" "ts" 60 0 "vcm" 1400 86800,2924 "top" 1400 46200,1466

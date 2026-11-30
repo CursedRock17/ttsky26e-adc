@@ -1,0 +1,409 @@
+timestamp 1796061704
+version 8.3
+tech sky130A
+style ngspice()
+scale 1000 1 500000
+resistclasses 4400000 2200000 950000 3050000 120000 197000 114000 191000 120000 197000 114000 191000 48200 319800 2000000 48200 48200 12800 125 125 47 47 29 5
+parameters sky130_fd_pr__cap_mim_m3_1 w=w l=l
+port "top" 1 8020 0 8180 160 m4
+port "b0" 9 17560 4280 17640 4360 m3
+port "bd" 10 17560 2600 17640 2680 m3
+port "b1" 8 17560 5960 17640 6040 m3
+port "b2" 7 17560 7640 17640 7720 m3
+port "b7" 2 17560 16040 17640 16120 m3
+port "b6" 3 17560 14360 17640 14440 m3
+port "b5" 4 17560 12680 17640 12760 m3
+port "b4" 5 17560 11000 17640 11080 m3
+port "b3" 6 17560 9320 17640 9400 m3
+port "vss" 11 17560 920 17640 1000 m3
+node "top" 19 21666.3 8020 0 m4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 166332000 522040 0 0 0 0
+node "b0" 62 4119.21 17560 4280 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1107200 34728 1424230 36018 491872 3516 0 0 0 0 0 0
+node "bd" 62 7244.83 17560 2600 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1114880 34968 1424230 36018 482272 3276 0 0 0 0 0 0
+node "b1" 97 7160.8 17560 5960 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2199040 68976 1475660 37556 968544 6492 0 0 0 0 0 0
+node "b2" 167 13128.3 17560 7640 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4367360 136992 1578520 40632 1912288 12204 0 0 0 0 0 0
+node "b7" 667 43422.6 17560 16040 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16855040 528768 4167040 128944 59877216 352668 0 0 0 0 0 0
+node "b6" 620 32575.7 17560 14360 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16977920 532608 3243520 94512 29975008 177324 0 0 0 0 0 0
+node "b5" 593 26463.9 17560 12680 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 17100800 536448 2544960 70896 15019104 89532 0 0 0 0 0 0
+node "b4" 579 23239.1 17560 11000 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 17223680 540288 2077280 55888 7536352 45516 0 0 0 0 0 0
+node "b3" 306 24884.5 17560 9320 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8673280 272064 1784240 46784 3790176 23388 0 0 0 0 0 0
+node "vss" 671 90939.8 17560 920 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 18823680 590544 2354040 71064 31862496 188748 27907200 174624 0 0 0 0
+substrate "VSUBS" 0 0 -1073741817 -1073741817 space 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cap "vss" "bd" 2109.68
+cap "vss" "b0" 2113.5
+cap "vss" "b1" 4108.8
+cap "vss" "b2" 8082.94
+cap "vss" "b3" 16534.4
+cap "vss" "b4" 6025.92
+cap "vss" "b5" 8766.92
+cap "vss" "b6" 17298.4
+cap "vss" "b7" 170735
+cap "vss" "top" 20744.8
+cap "bd" "b0" 8773.49
+cap "bd" "b1" 179.765
+cap "bd" "b2" 150.152
+cap "bd" "b3" 162.974
+cap "bd" "b4" 8961.96
+cap "bd" "b5" 424.698
+cap "bd" "b6" 574.427
+cap "bd" "b7" 1581.01
+cap "bd" "top" 1666.3
+cap "b0" "b1" 8767.76
+cap "b0" "b2" 150.803
+cap "b0" "b3" 148.195
+cap "b0" "b4" 8958.77
+cap "b0" "b5" 420.971
+cap "b0" "b6" 570.588
+cap "b0" "b7" 1576.6
+cap "b0" "top" 1666.3
+cap "b1" "b2" 8863.32
+cap "b1" "b3" 222.761
+cap "b1" "b4" 17843
+cap "b1" "b5" 765.964
+cap "b1" "b6" 1063.63
+cap "b1" "b7" 3078.11
+cap "b1" "top" 3332.59
+cap "b2" "b3" 9004.87
+cap "b2" "b4" 35615.7
+cap "b2" "b5" 1459.3
+cap "b2" "b6" 2051.27
+cap "b2" "b7" 6080.94
+cap "b2" "top" 6665.18
+cap "b3" "b4" 79757.7
+cap "b3" "b5" 2815
+cap "b3" "b6" 3983.39
+cap "b3" "b7" 11690.3
+cap "b3" "top" 12863.3
+cap "b4" "b5" 150557
+cap "b4" "b6" 7213.34
+cap "b4" "b7" 22338.2
+cap "b4" "top" 22250
+cap "b5" "b6" 154033
+cap "b5" "b7" 35326.5
+cap "b5" "top" 41834.7
+cap "b6" "b7" 201937
+cap "b6" "top" 80398.1
+cap "b7" "top" 158619
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 200 15451 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 200 14551 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 200 13651 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 200 12751 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 200 11851 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 200 10951 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 200 10051 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 200 9151 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 200 8251 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 200 7351 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 200 6451 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 200 5551 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 200 4651 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 200 3751 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 200 2851 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 200 1951 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 200 1051 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 200 151 201 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 1160 15451 1161 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 1160 14551 1161 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 1160 13651 1161 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 1160 12751 1161 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 1160 11851 1161 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 1160 10951 1161 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 1160 10051 1161 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 1160 9151 1161 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 1160 8251 1161 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 1160 7351 1161 w=600 l=600 "None" "top" 2080 0 "b3" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 1160 6451 1161 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 1160 5551 1161 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 1160 4651 1161 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 1160 3751 1161 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 1160 2851 1161 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 1160 1951 1161 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 1160 1051 1161 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 1160 151 1161 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 2120 15451 2121 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 2120 14551 2121 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 2120 13651 2121 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 2120 12751 2121 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 2120 11851 2121 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 2120 10951 2121 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 2120 10051 2121 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 2120 9151 2121 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 2120 8251 2121 w=600 l=600 "None" "top" 2080 0 "b3" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 2120 7351 2121 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 2120 6451 2121 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 2120 5551 2121 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 2120 4651 2121 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 2120 3751 2121 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 2120 2851 2121 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 2120 1951 2121 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 2120 1051 2121 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 2120 151 2121 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 3080 15451 3081 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 3080 14551 3081 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 3080 13651 3081 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 3080 12751 3081 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 3080 11851 3081 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 3080 10951 3081 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 3080 10051 3081 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 3080 9151 3081 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 3080 8251 3081 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 3080 7351 3081 w=600 l=600 "None" "top" 2080 0 "b3" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 3080 6451 3081 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 3080 5551 3081 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 3080 4651 3081 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 3080 3751 3081 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 3080 2851 3081 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 3080 1951 3081 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 3080 1051 3081 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 3080 151 3081 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 4040 15451 4041 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 4040 14551 4041 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 4040 13651 4041 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 4040 12751 4041 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 4040 11851 4041 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 4040 10951 4041 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 4040 10051 4041 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 4040 9151 4041 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 4040 8251 4041 w=600 l=600 "None" "top" 2080 0 "b3" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 4040 7351 4041 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 4040 6451 4041 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 4040 5551 4041 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 4040 4651 4041 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 4040 3751 4041 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 4040 2851 4041 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 4040 1951 4041 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 4040 1051 4041 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 4040 151 4041 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 5000 15451 5001 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 5000 14551 5001 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 5000 13651 5001 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 5000 12751 5001 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 5000 11851 5001 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 5000 10951 5001 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 5000 10051 5001 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 5000 9151 5001 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 5000 8251 5001 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 5000 7351 5001 w=600 l=600 "None" "top" 2080 0 "b2" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 5000 6451 5001 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 5000 5551 5001 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 5000 4651 5001 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 5000 3751 5001 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 5000 2851 5001 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 5000 1951 5001 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 5000 1051 5001 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 5000 151 5001 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 5960 15451 5961 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 5960 14551 5961 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 5960 13651 5961 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 5960 12751 5961 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 5960 11851 5961 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 5960 10951 5961 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 5960 10051 5961 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 5960 9151 5961 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 5960 8251 5961 w=600 l=600 "None" "top" 2080 0 "b2" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 5960 7351 5961 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 5960 6451 5961 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 5960 5551 5961 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 5960 4651 5961 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 5960 3751 5961 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 5960 2851 5961 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 5960 1951 5961 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 5960 1051 5961 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 5960 151 5961 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 6920 15451 6921 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 6920 14551 6921 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 6920 13651 6921 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 6920 12751 6921 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 6920 11851 6921 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 6920 10951 6921 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 6920 10051 6921 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 6920 9151 6921 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 6920 8251 6921 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 6920 7351 6921 w=600 l=600 "None" "top" 2080 0 "b1" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 6920 6451 6921 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 6920 5551 6921 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 6920 4651 6921 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 6920 3751 6921 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 6920 2851 6921 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 6920 1951 6921 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 6920 1051 6921 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 6920 151 6921 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 7880 15451 7881 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 7880 14551 7881 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 7880 13651 7881 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 7880 12751 7881 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 7880 11851 7881 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 7880 10951 7881 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 7880 10051 7881 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 7880 9151 7881 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 7880 8251 7881 w=600 l=600 "None" "top" 2080 0 "b0" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 7880 7351 7881 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 7880 6451 7881 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 7880 5551 7881 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 7880 4651 7881 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 7880 3751 7881 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 7880 2851 7881 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 7880 1951 7881 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 7880 1051 7881 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 7880 151 7881 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 8840 15451 8841 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 8840 14551 8841 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 8840 13651 8841 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 8840 12751 8841 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 8840 11851 8841 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 8840 10951 8841 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 8840 10051 8841 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 8840 9151 8841 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 8840 8251 8841 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 8840 7351 8841 w=600 l=600 "None" "top" 2080 0 "bd" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 8840 6451 8841 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 8840 5551 8841 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 8840 4651 8841 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 8840 3751 8841 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 8840 2851 8841 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 8840 1951 8841 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 8840 1051 8841 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 8840 151 8841 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 9800 15451 9801 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 9800 14551 9801 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 9800 13651 9801 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 9800 12751 9801 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 9800 11851 9801 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 9800 10951 9801 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 9800 10051 9801 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 9800 9151 9801 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 9800 8251 9801 w=600 l=600 "None" "top" 2080 0 "b1" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 9800 7351 9801 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 9800 6451 9801 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 9800 5551 9801 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 9800 4651 9801 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 9800 3751 9801 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 9800 2851 9801 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 9800 1951 9801 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 9800 1051 9801 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 9800 151 9801 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 10760 15451 10761 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 10760 14551 10761 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 10760 13651 10761 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 10760 12751 10761 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 10760 11851 10761 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 10760 10951 10761 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 10760 10051 10761 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 10760 9151 10761 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 10760 8251 10761 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 10760 7351 10761 w=600 l=600 "None" "top" 2080 0 "b2" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 10760 6451 10761 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 10760 5551 10761 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 10760 4651 10761 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 10760 3751 10761 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 10760 2851 10761 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 10760 1951 10761 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 10760 1051 10761 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 10760 151 10761 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 11720 15451 11721 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 11720 14551 11721 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 11720 13651 11721 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 11720 12751 11721 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 11720 11851 11721 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 11720 10951 11721 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 11720 10051 11721 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 11720 9151 11721 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 11720 8251 11721 w=600 l=600 "None" "top" 2080 0 "b2" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 11720 7351 11721 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 11720 6451 11721 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 11720 5551 11721 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 11720 4651 11721 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 11720 3751 11721 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 11720 2851 11721 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 11720 1951 11721 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 11720 1051 11721 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 11720 151 11721 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 12680 15451 12681 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 12680 14551 12681 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 12680 13651 12681 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 12680 12751 12681 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 12680 11851 12681 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 12680 10951 12681 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 12680 10051 12681 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 12680 9151 12681 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 12680 8251 12681 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 12680 7351 12681 w=600 l=600 "None" "top" 2080 0 "b3" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 12680 6451 12681 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 12680 5551 12681 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 12680 4651 12681 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 12680 3751 12681 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 12680 2851 12681 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 12680 1951 12681 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 12680 1051 12681 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 12680 151 12681 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 13640 15451 13641 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 13640 14551 13641 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 13640 13651 13641 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 13640 12751 13641 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 13640 11851 13641 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 13640 10951 13641 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 13640 10051 13641 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 13640 9151 13641 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 13640 8251 13641 w=600 l=600 "None" "top" 2080 0 "b3" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 13640 7351 13641 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 13640 6451 13641 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 13640 5551 13641 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 13640 4651 13641 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 13640 3751 13641 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 13640 2851 13641 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 13640 1951 13641 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 13640 1051 13641 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 13640 151 13641 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 14600 15451 14601 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 14600 14551 14601 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 14600 13651 14601 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 14600 12751 14601 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 14600 11851 14601 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 14600 10951 14601 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 14600 10051 14601 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 14600 9151 14601 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 14600 8251 14601 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 14600 7351 14601 w=600 l=600 "None" "top" 2080 0 "b3" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 14600 6451 14601 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 14600 5551 14601 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 14600 4651 14601 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 14600 3751 14601 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 14600 2851 14601 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 14600 1951 14601 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 14600 1051 14601 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 14600 151 14601 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 15560 15451 15561 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 15560 14551 15561 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 15560 13651 15561 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 15560 12751 15561 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 15560 11851 15561 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 15560 10951 15561 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 15560 10051 15561 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 15560 9151 15561 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 15560 8251 15561 w=600 l=600 "None" "top" 2080 0 "b3" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 15560 7351 15561 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 15560 6451 15561 w=600 l=600 "None" "top" 2080 0 "b4" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 15560 5551 15561 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 15560 4651 15561 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 15560 3751 15561 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 15560 2851 15561 w=600 l=600 "None" "top" 2080 0 "b5" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 15560 1951 15561 w=600 l=600 "None" "top" 2080 0 "b7" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 15560 1051 15561 w=600 l=600 "None" "top" 2080 0 "b6" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 15560 151 15561 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 15450 16520 15451 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 14550 16520 14551 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 13650 16520 13651 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 12750 16520 12751 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 11850 16520 11851 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10950 16520 10951 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 10050 16520 10051 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 9150 16520 9151 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 8250 16520 8251 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 7350 16520 7351 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 6450 16520 6451 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 5550 16520 5551 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 4650 16520 4651 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 3750 16520 3751 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 2850 16520 2851 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1950 16520 1951 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 1050 16520 1051 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736
+device csubckt sky130_fd_pr__cap_mim_m3_1 150 16520 151 16521 w=600 l=600 "None" "vss" 2080 0 "vss" 0 467072,2736

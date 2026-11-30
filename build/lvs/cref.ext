@@ -1,0 +1,33 @@
+timestamp 1796061980
+version 8.3
+tech sky130A
+style ngspice()
+scale 1000 1 500000
+resistclasses 4400000 2200000 950000 3050000 120000 197000 114000 191000 120000 197000 114000 191000 48200 319800 2000000 48200 48200 12800 125 125 47 47 29 5
+parameters sky130_fd_pr__nfet_01v8 l=l w=w a1=as p1=ps a2=ad p2=pd
+port "refh" 1 7258 5754 7378 5874 m2
+port "vss" 2 200 0 320 120 m2
+node "refh" 0 0 7258 5754 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+substrate "vss" 0 0 200 0 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+device msubckt sky130_fd_pr__nfet_01v8 6209 155 6210 156 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 5351 155 5352 156 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 4493 155 4494 156 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 3635 155 3636 156 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 2777 155 2778 156 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 1919 155 1920 156 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 1061 155 1062 156 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 203 155 204 156 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 92800,3316
+device msubckt sky130_fd_pr__nfet_01v8 5351 2113 5352 2114 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 4493 2113 4494 2114 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 3635 2113 3636 2114 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 2777 2113 2778 2114 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 1919 2113 1920 2114 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 1061 2113 1062 2114 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 203 2113 204 2114 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 92800,3316
+device msubckt sky130_fd_pr__nfet_01v8 5351 4071 5352 4072 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 4493 4071 4494 4072 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 3635 4071 3636 4072 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 2777 4071 2778 4072 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 1919 4071 1920 4072 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 1061 4071 1062 4072 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 46400,1658
+device msubckt sky130_fd_pr__nfet_01v8 203 4071 204 4072 l=800 w=1600 "vss" "refh" 1600 0 "vss" 0 0 "vss" 3200 92800,3316

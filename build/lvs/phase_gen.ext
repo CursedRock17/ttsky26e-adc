@@ -1,0 +1,99 @@
+timestamp 1796062532
+version 8.3
+tech sky130A
+style ngspice()
+scale 1000 1 500000
+resistclasses 4400000 2200000 950000 3050000 120000 197000 114000 191000 120000 197000 114000 191000 48200 319800 2000000 48200 48200 12800 125 125 47 47 29 5
+use sky130_fd_sc_hd__tapvpwrvgnd_1 sky130_fd_sc_hd__tapvpwrvgnd_1_0 1 0 3806 0 1 3938
+use sky130_fd_sc_hd__inv_2 sky130_fd_sc_hd__inv_2_0 1 0 3898 0 1 3938
+use sky130_fd_sc_hd__inv_4 sky130_fd_sc_hd__inv_4_0 1 0 4174 0 1 3938
+use sky130_fd_sc_hd__inv_4 sky130_fd_sc_hd__inv_4_1 1 0 4634 0 1 3938
+use sky130_fd_sc_hd__tapvpwrvgnd_1 sky130_fd_sc_hd__tapvpwrvgnd_1_1 1 0 5370 0 1 3938
+use sky130_fd_sc_hd__or2_1 sky130_fd_sc_hd__or2_1_0 1 0 5462 0 1 3938
+use sky130_fd_sc_hd__inv_1 sky130_fd_sc_hd__inv_1_0 1 0 5094 0 1 3938
+use sky130_fd_sc_hd__inv_4 sky130_fd_sc_hd__inv_4_2 1 0 5922 0 1 3938
+use sky130_fd_sc_hd__inv_4 sky130_fd_sc_hd__inv_4_3 1 0 6382 0 1 3938
+use sky130_fd_sc_hd__buf_4 sky130_fd_sc_hd__buf_4_0 1 0 6842 0 1 3938
+use sky130_fd_sc_hd__tapvpwrvgnd_1 sky130_fd_sc_hd__tapvpwrvgnd_1_2 1 0 7394 0 1 3938
+parameters sky130_fd_pr__nfet_01v8 l=l w=w a1=as p1=ps a2=ad p2=pd
+parameters sky130_fd_pr__pfet_01v8 l=l w=w a1=as p1=ps a2=ad p2=pd
+port "clk_c" 7 0 3308 84 3368 m3
+port "cmp_clk" 2 0 2668 84 2728 m3
+port "sb" 5 0 3148 84 3208 m3
+port "sb_n" 6 0 2508 84 2568 m3
+port "ts_n" 4 0 2988 84 3048 m3
+port "ts" 3 0 2828 84 2888 m3
+port "sample" 1 0 70 84 130 m3
+port "vdd" 8 0 3628 84 3688 m3
+port "vss" 9 0 3468 84 3528 m3
+node "clk_c" 0 0 0 3308 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "cmp_clk" 0 0 0 2668 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "sb" 0 0 0 3148 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "sb_n" 0 0 0 2508 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "li_5258_4159#" 0 0 5258 4159 v0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "ts_n" 0 0 0 2988 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "ts" 0 0 0 2828 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "li_4019_4159#" 0 0 4019 4159 v0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "li_5859_4295#" 0 0 5859 4295 v0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "sample" 0 0 0 70 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_1056_640#" 0 0 1056 640 pdif 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "vdd" 0 0 0 3628 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+substrate "vss" 0 0 0 3468 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+device msubckt sky130_fd_pr__nfet_01v8 2210 630 2211 631 l=800 w=800 "vss" "a_1056_640#" 1600 0 "vss" 0 0 "vss" 1600 46400,1716
+device msubckt sky130_fd_pr__nfet_01v8 1728 630 1729 631 l=30 w=84 "vss" "sample" 60 0 "vss" 84 4872,284 "a_1056_640#" 84 4872,284
+device msubckt sky130_fd_pr__pfet_01v8 256 640 257 641 l=800 w=84 "vdd" "sample" 1600 0 "vdd" 84 4872,284 "a_1056_640#" 84 4872,284
+merge "sky130_fd_sc_hd__tapvpwrvgnd_1_2/VGND" "sky130_fd_sc_hd__buf_4_0/VNB" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__buf_4_0/VNB" "sky130_fd_sc_hd__buf_4_0/VGND"
+merge "sky130_fd_sc_hd__buf_4_0/VGND" "sky130_fd_sc_hd__inv_4_3/VNB"
+merge "sky130_fd_sc_hd__inv_4_3/VNB" "sky130_fd_sc_hd__inv_4_3/VGND"
+merge "sky130_fd_sc_hd__inv_4_3/VGND" "sky130_fd_sc_hd__inv_4_2/VNB"
+merge "sky130_fd_sc_hd__inv_4_2/VNB" "sky130_fd_sc_hd__inv_4_2/VGND"
+merge "sky130_fd_sc_hd__inv_4_2/VGND" "sky130_fd_sc_hd__inv_1_0/VNB"
+merge "sky130_fd_sc_hd__inv_1_0/VNB" "sky130_fd_sc_hd__inv_1_0/VGND"
+merge "sky130_fd_sc_hd__inv_1_0/VGND" "sky130_fd_sc_hd__or2_1_0/VNB"
+merge "sky130_fd_sc_hd__or2_1_0/VNB" "sky130_fd_sc_hd__or2_1_0/VGND"
+merge "sky130_fd_sc_hd__or2_1_0/VGND" "sky130_fd_sc_hd__tapvpwrvgnd_1_1/VGND"
+merge "sky130_fd_sc_hd__tapvpwrvgnd_1_1/VGND" "sky130_fd_sc_hd__inv_4_1/VNB"
+merge "sky130_fd_sc_hd__inv_4_1/VNB" "sky130_fd_sc_hd__inv_4_1/VGND"
+merge "sky130_fd_sc_hd__inv_4_1/VGND" "sky130_fd_sc_hd__inv_4_0/VNB"
+merge "sky130_fd_sc_hd__inv_4_0/VNB" "sky130_fd_sc_hd__inv_4_0/VGND"
+merge "sky130_fd_sc_hd__inv_4_0/VGND" "sky130_fd_sc_hd__inv_2_0/VNB"
+merge "sky130_fd_sc_hd__inv_2_0/VNB" "sky130_fd_sc_hd__inv_2_0/VGND"
+merge "sky130_fd_sc_hd__inv_2_0/VGND" "sky130_fd_sc_hd__tapvpwrvgnd_1_0/VGND"
+merge "sky130_fd_sc_hd__tapvpwrvgnd_1_0/VGND" "vss"
+merge "sky130_fd_sc_hd__inv_1_0/A" "a_1056_640#" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__inv_4_1/A" "sky130_fd_sc_hd__inv_4_0/Y" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__inv_4_0/Y" "ts"
+merge "sky130_fd_sc_hd__buf_4_0/VPWR" "sky130_fd_sc_hd__inv_4_3/VPWR" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__inv_4_3/VPWR" "sky130_fd_sc_hd__inv_4_2/VPWR"
+merge "sky130_fd_sc_hd__inv_4_2/VPWR" "sky130_fd_sc_hd__inv_1_0/VPWR"
+merge "sky130_fd_sc_hd__inv_1_0/VPWR" "sky130_fd_sc_hd__or2_1_0/VPWR"
+merge "sky130_fd_sc_hd__or2_1_0/VPWR" "sky130_fd_sc_hd__inv_4_1/VPWR"
+merge "sky130_fd_sc_hd__inv_4_1/VPWR" "sky130_fd_sc_hd__inv_4_0/VPWR"
+merge "sky130_fd_sc_hd__inv_4_0/VPWR" "sky130_fd_sc_hd__inv_2_0/VPWR"
+merge "sky130_fd_sc_hd__inv_2_0/VPWR" "sky130_fd_sc_hd__tapvpwrvgnd_1_2/VPWR"
+merge "sky130_fd_sc_hd__tapvpwrvgnd_1_2/VPWR" "vdd"
+merge "vdd" "sky130_fd_sc_hd__buf_4_0/VPB"
+merge "sky130_fd_sc_hd__buf_4_0/VPB" "sky130_fd_sc_hd__inv_4_3/VPB"
+merge "sky130_fd_sc_hd__inv_4_3/VPB" "sky130_fd_sc_hd__inv_4_2/VPB"
+merge "sky130_fd_sc_hd__inv_4_2/VPB" "sky130_fd_sc_hd__inv_1_0/VPB"
+merge "sky130_fd_sc_hd__inv_1_0/VPB" "sky130_fd_sc_hd__or2_1_0/VPB"
+merge "sky130_fd_sc_hd__or2_1_0/VPB" "sky130_fd_sc_hd__tapvpwrvgnd_1_1/VPWR"
+merge "sky130_fd_sc_hd__tapvpwrvgnd_1_1/VPWR" "sky130_fd_sc_hd__inv_4_1/VPB"
+merge "sky130_fd_sc_hd__inv_4_1/VPB" "sky130_fd_sc_hd__inv_4_0/VPB"
+merge "sky130_fd_sc_hd__inv_4_0/VPB" "sky130_fd_sc_hd__inv_2_0/VPB"
+merge "sky130_fd_sc_hd__inv_2_0/VPB" "sky130_fd_sc_hd__tapvpwrvgnd_1_0/VPWR"
+merge "sky130_fd_sc_hd__inv_4_3/A" "sky130_fd_sc_hd__inv_4_2/Y" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__inv_4_2/Y" "sb_n"
+merge "sky130_fd_sc_hd__buf_4_0/X" "clk_c" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__inv_4_1/Y" "ts_n" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__or2_1_0/X" "sky130_fd_sc_hd__inv_4_2/A" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__inv_4_2/A" "li_5859_4295#"
+merge "sky130_fd_sc_hd__inv_4_0/A" "sky130_fd_sc_hd__inv_2_0/Y" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__inv_2_0/Y" "li_4019_4159#"
+merge "sky130_fd_sc_hd__inv_4_3/Y" "sb" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__or2_1_0/A" "sky130_fd_sc_hd__inv_2_0/A" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__inv_2_0/A" "sample"
+merge "sky130_fd_sc_hd__inv_1_0/Y" "sky130_fd_sc_hd__or2_1_0/B" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "sky130_fd_sc_hd__or2_1_0/B" "li_5258_4159#"
+merge "sky130_fd_sc_hd__buf_4_0/A" "cmp_clk" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

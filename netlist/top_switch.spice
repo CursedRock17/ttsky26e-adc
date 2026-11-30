@@ -1,0 +1,16 @@
+* top_switch: top plate and held reference both sample VCM, opened together
+*   ts=1: top <- vcm, refh <- vcm.
+*   VCM itself is still recovering at the end of the sample window after a
+*   full-scale step (vcm_gen), so top and refh must follow it with about the
+*   same time constant. cref matches the top plate (~5.3 pF), so both
+*   switches are the same size: 0.9 kOhm x 5.3 pF ~ 5 ns at ss, 0.9 V.
+*   Single-finger devices with m=: at L=0.15 narrow fingers land in weaker
+*   model bins; 6/2 + 16/4 fingered measured 15.8 kOhm at 0.9 V ss against
+*   0.9 kOhm for this one (sim/sweeps/results/switch_fingers.txt).
+* docs/architecture.md, block 4
+.subckt top_switch vcm ts ts_n top refh vdd vss
+XN1 vcm ts   top  vss sky130_fd_pr__nfet_01v8 L=0.15 W=7 nf=1 m=2
+XP1 vcm ts_n top  vdd sky130_fd_pr__pfet_01v8 L=0.15 W=7 nf=1 m=3
+XN2 vcm ts   refh vss sky130_fd_pr__nfet_01v8 L=0.15 W=7 nf=1 m=2
+XP2 vcm ts_n refh vdd sky130_fd_pr__pfet_01v8 L=0.15 W=7 nf=1 m=3
+.ends top_switch

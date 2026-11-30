@@ -1,0 +1,17 @@
+* cdac_array: 8-bit binary MIM array, 3x3 um units (sky130_fd_pr__cap_mim_m3_1)
+*   c0 = capm (met4 side) = top plate = comparator node; c1 = met3 bottom plate
+*   b7..b0: 128..1 units, bd: 1 dummy unit that also samples VIN
+*   Layout: 16x16 common centroid plus a ring of edge dummies (top and bottom
+*   of the edge dummies tied to vss, so they are not part of this netlist).
+* docs/architecture.md, block 2
+.subckt cdac_array top b7 b6 b5 b4 b3 b2 b1 b0 bd
+XC7 top b7 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=128 m=128
+XC6 top b6 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=64 m=64
+XC5 top b5 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=32 m=32
+XC4 top b4 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=16 m=16
+XC3 top b3 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=8 m=8
+XC2 top b2 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=4 m=4
+XC1 top b1 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=2 m=2
+XC0 top b0 sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=1 m=1
+XCd top bd sky130_fd_pr__cap_mim_m3_1 W=3 L=3 MF=1 m=1
+.ends cdac_array

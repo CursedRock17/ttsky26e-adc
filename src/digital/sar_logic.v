@@ -10,7 +10,8 @@
  *            phase 1 -> cmp_clk = 1, decision read on the next rising edge
  *   cmp = 1 means the input is above the DAC level, so the trial bit is kept.
  *   After bit 0: result updates, done pulses high for one clock.
- * One conversion takes SAMPLE_CYCLES + 16 + 1 clocks.
+ * One conversion takes SAMPLE_CYCLES + 16 + 1 clocks (21 with the default
+ * SAMPLE_CYCLES = 4, i.e. 2.1 us at 10 MHz).
  *
  * TODO(Lucas): this is a clocked starting point. Wulff's design is self-timed
  * (the comparator ready signal clocks the next bit). Swap in an async loop
@@ -20,7 +21,7 @@
 `default_nettype none
 
 module sar_logic #(
-    parameter SAMPLE_CYCLES = 2
+    parameter SAMPLE_CYCLES = 4
 ) (
     input  wire       clk,
     input  wire       rst_n,

@@ -1,0 +1,29 @@
+{
+    "DESIGN_NAME": "sar_digital",
+    "VERILOG_FILES": [
+        "dir::../src/digital/sar_digital.v",
+        "dir::../src/digital/sar_logic.v"
+    ],
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 100,
+    "FP_SIZING": "absolute",
+    "DIE_AREA": [
+        0,
+        0,
+        150,
+        40
+    ],
+    "FP_DEF_TEMPLATE": "dir::sar_digital_template.def",
+    "TOP_MARGIN_MULT": 1,
+    "BOTTOM_MARGIN_MULT": 1,
+    "PDN_MULTILAYER": false,
+    "PDN_VWIDTH": 1.6,
+    "PDN_VSPACING": 1.7,
+    "PDN_VPITCH": 50,
+    "PDN_VOFFSET": 15,
+    "RT_MAX_LAYER": "met4",
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+    "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+    "RUN_POST_GRT_DESIGN_REPAIR": true,
+    "MAX_FANOUT_CONSTRAINT": 8
+}

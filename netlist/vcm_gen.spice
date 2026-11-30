@@ -1,0 +1,14 @@
+* vcm_gen: VDPWR/2 from two xhigh_po resistors plus a MOS decap
+*   ~2 kOhm/sq: L=3.5 um at W=0.35 is about 20 kOhm per leg (45 uA).
+*   Its noise and droop at the sampling instant are common to top and refh,
+*   but the level still has to come back to ~0.9 V within the sample window:
+*   a full-scale VIN step pulls ~Ctot*dVIN through it, and the recovery tau
+*   is R_th*(Ctot+Cdec) = 10k*6.1p = 61 ns (400 ns window). With 100 kOhm legs
+*   VCM was still at 0.52 V at the end of sampling (sim/sar_analog), which
+*   pushes the top plate below ground on the MSB trial.
+* docs/architecture.md, block 6
+.subckt vcm_gen vcm vdd vss
+XR1 vdd vcm vss sky130_fd_pr__res_xhigh_po_0p35 L=3.5 mult=1
+XR2 vcm vss vss sky130_fd_pr__res_xhigh_po_0p35 L=3.5 mult=1
+XMd vss vcm vss vss sky130_fd_pr__nfet_01v8 L=4 W=8 nf=2 m=4
+.ends vcm_gen

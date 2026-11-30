@@ -1,43 +1,38 @@
-* Comparator testbench: decision and delay vs. differential input
+* Comparator testbench: decisions at small overdrive, delay, both signs
 * Run: sim/run.sh comparator tt ss ff sf fs
-*      sim/run.sh comparator tt_mm     (Monte Carlo offset, see .control)
 *
-* TODO(Lucas): export the netlist from xschem/comparator/comparator.sch to
-* xschem/comparator/comparator.spice (xschem: Simulation > LVS netlist off,
-* top level is a subcircuit) and check the pin order below matches.
+* netlist/comparator.spice: comparator inp inn clk out outb vdd vss
+* out = 1 when inp > inn. Overdrive sequence, one per 100 ns clock:
+*   +2 mV, -2 mV, +0.5 mV, -0.5 mV  (LSB = 7.03 mV)
 
 .include ../common/corner.spice
-.include ../../xschem/comparator/comparator.spice
+.include ../../netlist/comparator.spice
 
-.param vdd=1.8 vcm=0.9 vdiff=1m tclk=100n
+.param vdd=1.8 vcm=0.9 tclk=100n
 
-Vdd  vdd  0 {vdd}
-Vss  vss  0 0
-Vinp inp  0 {vcm + vdiff/2}
-Vinn inn  0 {vcm - vdiff/2}
-* strobe: low = reset (outputs precharged), high = evaluate
-Vclk clk  0 pulse(0 {vdd} 10n 50p 50p {tclk/2} {tclk})
+Vdd  vdd 0 {vdd}
+Vss  vss 0 0
+* differential input changes while the comparator is in reset (clk low)
+Vd   vd  0 pwl(0 2m 145n 2m 150n -2m 245n -2m 250n 0.5m 345n 0.5m 350n -0.5m)
+Ecm1 inp 0 vol='{vcm} + v(vd)/2'
+Ecm2 inn 0 vol='{vcm} - v(vd)/2'
+* strobe: low = reset, high = evaluate; rises at 60, 160, 260, 360 ns
+Vclk clk 0 pulse(0 {vdd} 60n 100p 100p 40n {tclk})
 
-* TODO(Lucas): pin order of your subcircuit
-Xcmp inp inn clk outp outn vdd vss comparator
-
-* kickback and load from the SAR logic input
-Cp outp 0 5f
-Cn outn 0 5f
+Xcmp inp inn clk out outb vdd vss comparator
+* SAR logic input pin + wire
+Cl out 0 5f
 
 .control
-  set num_threads=4
-  tran 10p 300n
-  meas tran tdec trig v(clk) val=0.9 rise=2 targ v(outp) val=0.9 fall=1
-  meas tran outp_eval find v(outp) at=150n
-  * Monte Carlo (only meaningful with the tt_mm corner):
-  * repeat 200
-  *   reset
-  *   tran 10p 150n
-  *   meas tran dec find v(outp) at=60n
-  * end
-  * TODO(Lucas): for sigma Vos, sweep vdiff per run (bisection) or use a slow
-  * input ramp and record the crossing; see docs/design-notes.md.
+  tran 10p 400n
+  meas tran out1 find v(out) at=99n
+  meas tran out2 find v(out) at=199n
+  meas tran out3 find v(out) at=299n
+  meas tran out4 find v(out) at=399n
+  meas tran tdec_fall trig v(clk) val=0.9 rise=2 targ v(out) val=0.9 fall=1 td=100n
+  meas tran tdec_rise trig v(clk) val=0.9 rise=3 targ v(out) val=0.9 rise=2
+  let pass = (out1 gt 1.5) and (out2 lt 0.3) and (out3 gt 1.5) and (out4 lt 0.3) and (tdec_fall lt 10n) and (tdec_rise lt 10n)
+  print pass
 .endc
 
 .end

@@ -1,0 +1,28 @@
+* sar_analog: every analog block wired together (no SAR logic)
+*   inputs from the SAR logic: sample, cmp_clk, d7..d0; output: cmp
+* docs/architecture.md
+.include comparator.spice
+.include cdac_slice.spice
+.include cdac_array.spice
+.include top_switch.spice
+.include cref.spice
+.include vcm_gen.spice
+.include phase_gen.spice
+
+.subckt sar_analog vin vref sample cmp_clk d7 d6 d5 d4 d3 d2 d1 d0 cmp top refh vdd vss
+Xph  sample cmp_clk ts ts_n sb sb_n clk_c vdd vss phase_gen
+Xvcm vcm vdd vss vcm_gen
+Xsw  vcm ts ts_n top refh vdd vss top_switch
+Xcr  refh vss cref
+Xs7  vin vref d7  sb sb_n b7 vdd vss cdac_slice
+Xs6  vin vref d6  sb sb_n b6 vdd vss cdac_slice
+Xs5  vin vref d5  sb sb_n b5 vdd vss cdac_slice
+Xs4  vin vref d4  sb sb_n b4 vdd vss cdac_slice
+Xs3  vin vref d3  sb sb_n b3 vdd vss cdac_slice
+Xs2  vin vref d2  sb sb_n b2 vdd vss cdac_slice
+Xs1  vin vref d1  sb sb_n b1 vdd vss cdac_slice
+Xs0  vin vref d0  sb sb_n b0 vdd vss cdac_slice
+Xsd  vin vref vss sb sb_n bd vdd vss cdac_slice
+Xarr top b7 b6 b5 b4 b3 b2 b1 b0 bd cdac_array
+Xcmp refh top clk_c cmp cmpb vdd vss comparator
+.ends sar_analog

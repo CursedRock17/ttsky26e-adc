@@ -72,11 +72,11 @@ sample window is 4 clocks.
 |---|---|---|---|---|
 | 1 | `sar_digital` | digital, hardened with LibreLane | clk, rst_n, ui_in[1:0] -> uo_out, uio_out, uio_oe; sample, cmp_clk, dac[7:0] out; cmp in | `sar_logic` with SAMPLE_CYCLES=4 |
 | 2 | `cdac_array` | MIM array | top, b[7:0], bd (dummy), vss | 256 units 3x3 um (20 fF), Ctot 5.1 pF, 16x16 common centroid + 1 ring of dummies |
-| 3 | `cdac_slice` (x9) | switches + gates | vin, vref, d, sb, sb_n -> bp | VIN TG 4/8 um; PMOS to VREF W=2; NMOS to GND W=1; one size for all 9 slices |
-| 4 | `top_switch` | 2 TGs | vcm, ts, ts_n -> top, refh | TG 8/16 um on top, 2/4 um on refh |
-| 5 | `cref` | MOS cap | refh, vss | ~2 pF nfet gate cap (7.5 fF/um2, ~270 um2) |
-| 6 | `vcm_gen` | poly divider + decap | vdd, vss -> vcm | 2 x 50 kOhm xhigh_po, 1 pF MOS decap |
-| 7 | `comparator` | StrongARM + SR latch | inp=refh, inn=top, clk -> out | NMOS input W=4 L=0.5 |
+| 3 | `cdac_slice` (x9) | switches + gates | vin, vref, d, sb, sb_n -> bp | VIN TG nfet 5, pfet 8x2 um (single fingers); PMOS to VREF W=2; NMOS to GND W=1; one size for all 9 slices |
+| 4 | `top_switch` | 2 TGs | vcm, ts, ts_n -> top, refh | same TG on both: nfet 7x2, pfet 7x3 um, single fingers (0.9 kOhm at 0.9 V, ss) |
+| 5 | `cref` | MOS cap | refh, vss | ~5.3 pF nfet gate cap (704 um2), matched to the top plate |
+| 6 | `vcm_gen` | poly divider + decap | vdd, vss -> vcm | 2 x 20 kOhm xhigh_po (45 uA), 1 pF MOS decap |
+| 7 | `comparator` | static preamp + StrongARM + SR latch | inp=refh, inn=top, clk -> out | preamp NMOS pair 4/0.5, PMOS diode loads 4/0.5, ~15 uA tail |
 | 8 | `phase_gen` | gates | sample, cmp_clk -> ts/ts_n, sb/sb_n, clk_c | sb = sample delayed ~3 ns (top opens first) |
 | 9 | `tt_um_cursedrock17_adc` | top | TT template pins | ties unused outputs, wires the above |
 
@@ -134,27 +134,54 @@ DAC settling is a 3.5 ns tau (VREF 1.8 V) or 12 ns (VREF 1.2 V) against a
 
 ### 4. top_switch / 5. cref / 6. vcm_gen
 
-- The top TG carries all of Ctot, so it is the widest (8/16 um: under 2 kOhm
-  at 0.9 V, ss). The refh TG is smaller, scaled to Cref.
+- Top and refh switches are the same TG (nfet 7 um x 2, pfet 7 um x 3,
+  single fingers: 0.9 kOhm at 0.9 V, ss), and cref matches the top plate,
+  so both nodes follow VCM with the same ~5 ns time constant while VCM is
+  still recovering at the end of the window.
+- **Single fingers matter.** At L = 0.15, narrow fingers land in weaker
+  sky130 model bins. The first cut (nfet 6/nf=2, pfet 16/nf=4) measured
+  15.8 kOhm at 0.9 V ss against 0.9 kOhm for this one
+  (`sim/sweeps/results/switch_fingers.txt`). It left the top plate 17 mV
+  behind VCM at the end of sampling. nfet W/nf = 4 at L = 0.15 also hits a
+  bin with negative Pclm, which ngspice treats as fatal.
 - Charge injection from both switches is constant (both at VCM), so it is
   a fixed offset.
-- `cref` is about 2 pF of nfet gate cap. A MOS cap is fine here: refh just
-  holds a voltage near 0.9 V, well above Vth, so the nonlinearity doesn't
-  matter. Making it comparable to Ctot keeps comparator kickback on both
-  inputs about the same.
-- `vcm_gen` is a VDPWR/2 divider: 2 x 50 kOhm (about 18 uA) with a 1 pF
-  decap. Its noise and droop at the sampling instant cancel (scheme item 4).
+- `cref` is about 5.3 pF of nfet gate cap (704 um2), the same as the top
+  plate. A MOS cap is fine here: refh just holds a voltage near 0.9 V, well
+  above Vth, so the nonlinearity doesn't matter. The first cut was 2 pF; with
+  unequal caps the comparator kickback was differential.
+- `vcm_gen` is a VDPWR/2 divider: 2 x 20 kOhm (45 uA) with a 1 pF decap.
+  Its noise and droop at the sampling instant cancel (scheme item 4), but
+  **its level still has to recover inside the sample window.** A
+  full-scale VIN step pulls `Ctot * dVIN` (about 9 pC) through the top
+  switch into VCM. The first cut (2 x 50 kOhm) recovered with
+  tau = 50 kOhm x 6.1 pF = 300 ns and was still at 0.52 V when sampling
+  ended (sim/sar_analog). That is harmless to the difference, but it moves
+  the comparator common mode, and on the MSB trial it pushes the top plate
+  below ground (forward-biased junctions). 2 x 20 kOhm gives tau = 61 ns,
+  6.5 tau in the 400 ns window. The research sweep missed this; it only
+  budgeted the switch time constants.
 
 ### 7. comparator
 
-StrongARM latch with an NMOS input pair, followed by a NAND SR latch that
-holds the decision while the StrongARM resets. Budget:
+A static preamp (NMOS pair, PMOS diode loads, ~15 uA tail from a poly
+resistor bias) drives a StrongARM latch, followed by a NOR SR latch that
+holds the decision while the StrongARM resets.
+
+**Why the preamp (found in the rollout).** Without it the StrongARM kicks
+straight into `top` and `refh`. At the decision instant (first ~0.3 ns) the
+top plate is not a 5 pF cap to ground. It is the array in series with
+bottom plates that hang on kOhm switches and the 500 Ohm VREF pin, while
+`refh` is a MOS cap to ground. The kick was 9 mV on top against 1 mV on
+refh and flipped a 3.6 mV decision, even with matched caps. The preamp
+gives the latch two identical low-impedance nodes to kick, so the kick is
+common mode. It costs ~30 uA of static current.
+
+Budget:
 
 - Noise below LSB/4 = 1.76 mV rms.
 - Offset below about 4 LSB (28 mV) at 3 sigma. This only shifts codes.
-- Decision well inside 100 ns at 0.1 LSB overdrive, ss.
-- Kickback lands on `top` (5.1 pF) and `refh` (~2 pF) and settles out
-  before the next decision.
+- Decision well inside 100 ns at 0.5 mV, ss.
 
 Sign-off uses the `tt_mm` corner on `libs.tech/ngspice` (design-notes
 cautions 4 and 5).
@@ -172,23 +199,28 @@ The delay is an inverter chain with long-L devices and needs no bias.
 ## Floorplan (161 x 225.76 um, origin bottom left)
 
 ```
- y=225 +----------------------------------------------------------+  <- digital pins (x 20..150)
-       | sar_digital macro (hardened)          ~140 x 40 um       |
- y=180 +----------------------------------------------------------+
-       |        |                                      |          |
-       | power  |   cdac_array 16x16 + dummy ring      | cdac_    |
-       | straps |   ~83 x 83 um, top plate in met4     | slice x9 |
-       |        |                                      | (column) |
- y=85  +--------+--------------------------------------+----------+
-       | vcm_gen  cref   top_switch   comparator   phase_gen      |
-       |                                                          |
- y=0   +----------------------------------------------- ua[1] ua[0]
-                                                    x=133  x=152
+ y=225.76 +--------------------------------------------------------+  <- digital pins (x 30..152)
+          |   | sar_digital macro 150 x 40 um at x=8 (hardened,    |
+          |   | pins under the TT pins, met1-met4, no met5)        |
+ y=185.76 +---+----------------------------------------------------+  macro analog pins (met2, y=185.76):
+          |   |                                       |            |  sample 83.1, cmp_clk 87.7, cmp 92.3,
+          | p |   cdac_array 16x16 + dummy ring       | cdac_slice |  dac[7..0] 96.9 .. 129.1 (4.6 pitch)
+          | w |   ~83 x 83 um, top plate in met4      |  x9        |
+          | r |                                       | (column)   |
+ y=95     +---+---------------------------------------+------------+
+          |  vcm_gen  cref (5.3 pF, ~27x27)  top_switch            |
+          |  comparator (preamp + StrongARM)   phase_gen           |
+ y=0      +---------------------------------------- ua[1] -- ua[0]-+
+                                                   x=133    x=152
 ```
 
-The analog inputs come in at the bottom right (ua[0] VIN at x=152,
-ua[1] VREF at x=133). The comparator, which sees the highest-impedance
-nodes, sits between the array and the pins, away from the digital macro.
+- The macro's top-edge pins sit exactly at the TT pin x positions minus 8.0
+  (`digital/sar_digital_template.def`). Its power straps are met4 (VPWR
+  at macro x 19.7/69.7/119.7, VGND at 23.0/73.0/123.0, 1.6 um wide) and
+  connect to the tile VDPWR/VGND.
+- The analog inputs come in at the bottom right (ua[0] VIN at x=152,
+  ua[1] VREF at x=133). The comparator, which sees the highest-impedance
+  nodes, sits between the array and the pins, away from the macro.
 
 ## Verification plan per block
 
@@ -200,15 +232,71 @@ nodes, sits between the array and the pins, away from the digital macro.
 | tracking | `sim/sample_hold` | top-plate residue within 0.5 LSB after 4 clocks for a full-scale step, ss |
 | whole ADC | `sim/sar_top` | transistor-level with gate-level SAR logic (sky130_fd_sc_hd): codes for a ramp within +/-1 LSB of ideal at tt, ss, ff |
 
+## Rollout status (Nov 30, 2026)
+
+Every block in the table above exists as a netlist in `netlist/` (analog)
+or RTL + hardened macro (digital), and every row of the verification plan
+has a bench that runs. Results on sky130A `libs.tech/ngspice`:
+
+| Bench | Result |
+|---|---|
+| `test/` cocotb (sar_logic, sar_digital) | 6/6 pass |
+| `digital/` LibreLane | 150 x 40 um macro: DRC 0 (Magic, KLayout), LVS clean, antenna 0, setup slack +75.8 ns at 10 MHz |
+| comparator, tt/ss/ff/sf/fs | right decision at +/-0.5 mV; delay 0.9 ns (ff) to 4.7 ns (ss) |
+| comparator offset, tt_mm, 40 runs | sigma 7.4 mV, 3 sigma 22 mV (target < 28 mV) |
+| sar_analog, tt/ss/ff/fs | pass: threshold errors +0.5 mV at VIN = 0.05 V and -0.9 to -3.0 mV at 1.75 V (under 0.5 LSB apart), LSB step 7.030 mV (ideal 7.031), MSB step settled to 1.8 mV in 30 ns |
+| sar_analog, sf | **fail**: threshold error -13.4 mV (1.9 LSB) at VIN = 1.75 V; +0.55 mV at 0.05 V. Cause found, not fixed: open item 1 below |
+| sar_top closed loop, tt (transistor level + gate-level SAR, 10 conversions incl. both ends and the major carries) | pass: 9 exact, 1 off by one (254.5 LSB -> 253). Run with the 4-gate release delay; re-runs at tt and ss with the current phase_gen were in progress at commit time |
+
+### What the rollout changed in the architecture
+
+The research sweep budgeted switch time constants and cap matching. The
+transistor-level benches found six things it missed. The first five are
+fixed in the netlists and described in the block sections above; the sixth
+is open item 1.
+
+1. VCM recovery after a full-scale step (vcm_gen: 2 x 100 kOhm -> 2 x 20 kOhm).
+2. Fingered switches are much weaker at mid-rail (top_switch, cdac_slice:
+   single fingers with m=).
+3. `refh` must match the top plate in cap and switch (cref 2 pF -> 5.3 pF).
+4. StrongARM kickback is differential because the top plate's impedance at
+   the decision instant is not a cap to ground (comparator: static preamp).
+5. `MF=` on the sky130 MIM model does not multiply the capacitance (`m=` does).
+6. Uniform bottom-plate drivers let the top plate dip below ground on the
+   MSB trial when VIN is near VREF (open item 1).
+
 ## Risks and open items
 
-1. **Timeline.** The shuttle closes Nov 30, 2026, 3 PM ET. Layout and LVS
+1. **MSB-trial undershoot of the top plate (VIN near VREF). Not fixed.**
+   With VCM = VREF/2 the top plate's static range is exactly 0 to 1.8 V,
+   and the MSB trial of VIN = VREF puts it at 0 V. On release from
+   sampling, b7's pull-up and the pull-downs of the other half are joined
+   through the series combination of the two halves of the array, so b7
+   drops at once to about VREF * Rn / (Rp + Rn). Rp is b7's PMOS (2 um,
+   ~2.3 kOhm at sf); Rn is the eight NMOS pull-downs in parallel, ~70 Ohm.
+   At sf with VIN = 1.75 V, b7 sagged to 0.35 V and the top plate to
+   -0.50 V. The top switch's n+ drain to substrate then conducts, and the
+   top plate gains ~64 fC: a 13 mV (1.9 LSB) threshold error. The other
+   corners pass, but they have the same dip with less margin.
+   Ruled out on the way: switch leakage (< 5 pA), the comparator input
+   (bisected), charge-injection split (same at sf and tt), and a later
+   pull-down enable (tried, no effect, reverted).
+   Fix options, in order of preference:
+   (a) slew-limit the pull-downs (long-L NMOS, ~20 ns full swing) and make
+   the MSB pull-up much stronger than the rest (binary-scaled drivers,
+   Rp(b7) under ~0.1 x Rn); re-check DAC settling in the 100 ns window;
+   (b) restrict VIN to below about 0.9 x VREF (datasheet change only);
+   (c) a switching scheme with a narrower top-plate range (VCM-based /
+   merged-capacitor switching): a bigger change to the slices.
+2. **Timeline.** The shuttle closes Nov 30, 2026, 3 PM ET. Layout and LVS
    for all nine blocks is the long pole. The placeholder GDS stays in
    place until a real layout passes precheck.
-2. **MIM matching data.** The PDK model is the only source used. Measured
+3. **MIM matching data.** The PDK model is the only source used. Measured
    sky130 MIM matching may be better; if so, a 2.5 um unit saves 1,400 um2.
-3. **VREF pin.** The 500 Ohm TT analog path plus board loading is in the
+4. **VREF pin.** The 500 Ohm TT analog path plus board loading is in the
    reference path. The bit-cycle budget above includes it. An on-chip VREF
    decap isn't in the plan.
-4. **Self-timed SAR (Wulff).** Not used. The clocked loop has a 100 ns
+5. **Power.** Static current: VCM divider 45 uA + comparator ~30 uA, about
+   135 uW from VDPWR.
+6. **Self-timed SAR (Wulff).** Not used. The clocked loop has a 100 ns
    decision window and costs nothing at 476 kS/s.

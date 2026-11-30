@@ -1,0 +1,15 @@
+# Synthesize sar_logic to sky130_fd_sc_hd (logic cells only) for SPICE co-sim.
+# Run via digital/gl_spice/run_gl_spice.sh (substitutes LIBERTY).
+# Expects env PDK_ROOT (liberty path is expanded by the wrapper script).
+read_verilog -sv src/digital/sar_logic.v
+hierarchy -check -top sar_logic
+synth -top sar_logic -flatten
+dfflibmap -liberty LIBERTY -dont_use *probe* -dont_use *lpflow* -dont_use *_bleeder*
+abc -liberty LIBERTY -dont_use *probe* -dont_use *lpflow* -dont_use *_bleeder* -dont_use *clkdly* -dont_use *dlygate* -dont_use *dlymetal*
+opt_clean -purge
+setundef -zero
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+opt_clean -purge
+stat -liberty LIBERTY
+write_verilog -noattr digital/gl_spice/sar_logic_gl.v
+write_json digital/gl_spice/sar_logic_gl.json

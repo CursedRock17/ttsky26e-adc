@@ -3,7 +3,8 @@
 #
 #   sim/run.sh <block> <corner> [<corner> ...]
 #   sim/run.sh comparator tt ss ff sf fs
-#   sim/run.sh comparator tt_mm            # Monte Carlo (see tb deck)
+#   sim/run.sh sar_analog tt ss ff sf fs
+#   sim/run.sh sar_top tt
 #
 # Env:
 #   PDK_ROOT    default /foss/pdks (IIC-OSIC-TOOLS)
@@ -21,6 +22,7 @@ PDK_ROOT=${PDK_ROOT:-/foss/pdks}
 PDK=${PDK:-sky130A}
 MODEL_TREE=${MODEL_TREE:-ngspice}
 lib="$PDK_ROOT/$PDK/libs.tech/$MODEL_TREE/sky130.lib.spice"
+hd="$PDK_ROOT/$PDK/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"
 here=$(cd "$(dirname "$0")" && pwd)
 tb="$here/$block/tb_$block.spice"
 
@@ -36,7 +38,8 @@ for corner in "$@"; do
     grep -iE '^\.lib[[:space:]]' "$lib" | awk '{print "  " $2}' >&2
     exit 1
   fi
-  echo ".lib $lib $corner" > "$here/common/corner.spice"
+  # models for this corner + the standard cells used for logic in netlist/
+  printf '.lib %s %s\n.include %s\n' "$lib" "$corner" "$hd" > "$here/common/corner.spice"
   echo "== $block @ $corner ($MODEL_TREE)"
   (cd "$here/$block" && ngspice -b "tb_$block.spice" -o "out/$corner.log")
   grep -iE '^[a-z_0-9]+ *= ' "$here/$block/out/$corner.log" | sed "s/^/  /" || true

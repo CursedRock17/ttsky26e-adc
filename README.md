@@ -13,12 +13,17 @@
 | Path | What |
 |---|---|
 | `info.yaml` | Tiny Tapeout project info: 1x2 analog tile, 2 analog pins (VIN, VREF), pinout |
+| `docs/architecture.md` | Block breakdown, budgets, floorplan, and what the sims changed |
 | `src/tt_um_cursedrock17_adc.v` | Top-level port list |
-| `src/digital/sar_logic.v` | SAR control logic |
+| `src/digital/` | SAR logic (`sar_logic.v`) and the TT pin wrapper (`sar_digital.v`) |
 | `test/` | cocotb tests for the SAR logic (`make -C test`) |
-| `xschem/<block>/` | Schematics: comparator, cdac, sample_hold, sar_top |
-| `sim/<block>/` | ngspice testbenches, run with `sim/run.sh <block> <corner>...` |
-| `sim/sweeps/` | Research sweep behind the architecture (device + Monte-Carlo CDAC); results in `sim/sweeps/results/` |
+| `digital/` | LibreLane config for the `sar_digital` macro; hardened GDS/LEF/netlists in `digital/macro/` |
+| `netlist/` | Analog block netlists (SPICE subcircuits), one per block, plus `sar_analog.spice` |
+| `sim/sweeps/` | Research sweep behind the architecture; results in `sim/sweeps/results/` |
+| `sim/comparator/` | Comparator decisions/delay at corners (`sim/run.sh comparator tt ss ff sf fs`), offset MC (`comparator_mc.py`) |
+| `sim/sar_analog/` | Whole analog chain, open loop: tracking, DAC steps, comparator in place (`sim/run.sh sar_analog ...`) |
+| `sim/sar_top/` | Whole ADC closed loop, transistor level with gate-level SAR logic (`run_sar_top.py <corner>`) |
+| `xschem/` | Schematics (documentation; must match `netlist/`) |
 | `mag/` | Magic layout |
 | `gds/`, `lef/` | **Placeholder** layout (no devices) so the precheck passes; see `mag/README.md` |
 | `scripts/make_placeholder_gds.py` | Regenerates the placeholder from the 1x2 template DEF |

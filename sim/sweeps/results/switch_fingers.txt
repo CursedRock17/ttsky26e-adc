@@ -1,0 +1,12 @@
+# TG Ron (ohm) near VCM, L=0.15, Vdd=1.8, measured during the rollout
+# (fingered vs. single-finger devices). r09 = at 0.9 V, rmax over 0..1.8 V.
+# corner  nfet            pfet            r09     rmax
+ss        W=6 nf=2        W=16 nf=4       15823   -
+ss        W=4 nf=1        W=8 nf=1        3931    8375
+ss        W=5 nf=1 m=2    W=8 nf=1 m=2    1521    3890
+ss        W=7 nf=1 m=2    W=7 nf=1 m=3    910     2351
+sf        W=7 nf=1 m=2    W=7 nf=1 m=3    274     1372
+fs        W=7 nf=1 m=2    W=7 nf=1 m=3    549     556
+tt        W=6 nf=2        W=16 nf=4       4273    -
+tt        W=7 nf=1 m=2    W=7 nf=1 m=3    473     870
+# nfet W=8 nf=2 and W=12 nf=4 (L=0.15) fail model checks (negative Pclm).

@@ -1,0 +1,66 @@
+* Run: ngspice -b digital/gl_spice/tb_sar_logic_gl.spice  (from the repo root; edit PDK paths)
+* Expect: A (cmp=1) -> 0xFF, B (cmp=0) -> 0x00, C (ideal cmp vs 165) -> 0xA5;
+* sample rises 650 ns, done pulses 2.65-2.75 us. One instance takes ~2.5 min; all three ~10+ min.
+* gate-level sar_logic parse/function check
+.lib /home/cursedrock17/.ciel/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include /home/cursedrock17/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice
+.include sim/sar_top/sar_logic_gl.spice
+.param vdd=1.8
+VDD vpwr 0 {vdd}
+VCLK clk 0 PULSE(0 {vdd} 50n 1n 1n 49n 100n)
+VRST rst_n 0 PWL(0 0 300n 0 301n {vdd})
+VSTART start 0 PWL(0 0 520n 0 521n {vdd} 820n {vdd} 821n 0)
+VCONT cont 0 0
+* A: cmp = 1 -> 0xFF
+XA clk rst_n start cont vpwr sA ccA a7 a6 a5 a4 a3 a2 a1 a0 ra7 ra6 ra5 ra4 ra3 ra2 ra1 ra0 busyA doneA vpwr 0 sar_logic
+* B: cmp = 0 -> 0x00
+XB clk rst_n start cont 0 sB ccB b7 b6 b5 b4 b3 b2 b1 b0 rb7 rb6 rb5 rb4 rb3 rb2 rb1 rb0 busyB doneB vpwr 0 sar_logic
+* C: ideal comparator against vin = 0xA5 (165): cmp = (dac code >= 165)
+BCODE code 0 V = 128*v(c7)/{vdd}+64*v(c6)/{vdd}+32*v(c5)/{vdd}+16*v(c4)/{vdd}+8*v(c3)/{vdd}+4*v(c2)/{vdd}+2*v(c1)/{vdd}+v(c0)/{vdd}
+BCMP cmpC 0 V = {vdd}*0.5*(1+tanh((165.5-v(code))*20))
+XC clk rst_n start cont cmpC sC ccC c7 c6 c5 c4 c3 c2 c1 c0 rc7 rc6 rc5 rc4 rc3 rc2 rc1 rc0 busyC doneC vpwr 0 sar_logic
+.tran 1n 3.2u
+.control
+run
+meas tran tdoneA WHEN v(doneA)=0.9 RISE=1
+meas tran tdoneAf WHEN v(doneA)=0.9 FALL=1
+meas tran tsampA WHEN v(sA)=0.9 RISE=1
+meas tran tbusyrA WHEN v(busyA)=0.9 RISE=1
+meas tran tbusyfA WHEN v(busyA)=0.9 FALL=1
+meas tran rA0 FIND v(ra0) AT=3.15u
+meas tran rA1 FIND v(ra1) AT=3.15u
+meas tran rA2 FIND v(ra2) AT=3.15u
+meas tran rA3 FIND v(ra3) AT=3.15u
+meas tran rA4 FIND v(ra4) AT=3.15u
+meas tran rA5 FIND v(ra5) AT=3.15u
+meas tran rA6 FIND v(ra6) AT=3.15u
+meas tran rA7 FIND v(ra7) AT=3.15u
+meas tran tdoneB WHEN v(doneB)=0.9 RISE=1
+meas tran tdoneBf WHEN v(doneB)=0.9 FALL=1
+meas tran tsampB WHEN v(sB)=0.9 RISE=1
+meas tran tbusyrB WHEN v(busyB)=0.9 RISE=1
+meas tran tbusyfB WHEN v(busyB)=0.9 FALL=1
+meas tran rB0 FIND v(rb0) AT=3.15u
+meas tran rB1 FIND v(rb1) AT=3.15u
+meas tran rB2 FIND v(rb2) AT=3.15u
+meas tran rB3 FIND v(rb3) AT=3.15u
+meas tran rB4 FIND v(rb4) AT=3.15u
+meas tran rB5 FIND v(rb5) AT=3.15u
+meas tran rB6 FIND v(rb6) AT=3.15u
+meas tran rB7 FIND v(rb7) AT=3.15u
+meas tran tdoneC WHEN v(doneC)=0.9 RISE=1
+meas tran tdoneCf WHEN v(doneC)=0.9 FALL=1
+meas tran tsampC WHEN v(sC)=0.9 RISE=1
+meas tran tbusyrC WHEN v(busyC)=0.9 RISE=1
+meas tran tbusyfC WHEN v(busyC)=0.9 FALL=1
+meas tran rC0 FIND v(rc0) AT=3.15u
+meas tran rC1 FIND v(rc1) AT=3.15u
+meas tran rC2 FIND v(rc2) AT=3.15u
+meas tran rC3 FIND v(rc3) AT=3.15u
+meas tran rC4 FIND v(rc4) AT=3.15u
+meas tran rC5 FIND v(rc5) AT=3.15u
+meas tran rC6 FIND v(rc6) AT=3.15u
+meas tran rC7 FIND v(rc7) AT=3.15u
+meas tran ndoneA_max MAX v(doneA) from=0 to=3.2u
+.endc
+.end

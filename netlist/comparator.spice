@@ -1,0 +1,48 @@
+* comparator: static preamp + StrongARM latch + NOR SR latch
+*   out = 1 when inp > inn, latched on the rising edge of clk and held
+*   through reset (clk low). In the ADC: inp = refh, inn = top, so
+*   out = 1 means VIN is above the DAC level (keep the bit).
+*
+*   Why the preamp: without it the StrongARM's kickback lands straight on
+*   top and refh. At the decision instant (first ~0.3 ns) the top plate is
+*   not a 5 pF cap to ground: it is the array in series with bottom plates
+*   that hang on kOhm switches and the 500 Ohm VREF pin, while refh is a MOS
+*   cap to ground. The kick was 9 mV on top vs 1 mV on refh and flipped a
+*   3.6 mV decision (sim/sar_analog, code F9). The preamp gives the latch
+*   two identical low-impedance nodes to kick, so the kick is common mode.
+*
+*   Preamp: NMOS pair W=4 L=0.5, PMOS diode loads, ~15 uA tail mirrored from
+*   a poly-resistor bias (~15 uA). Gain ~1.5, output CM ~1 V. W=4 loads:
+*   with W=1 the diode Vsg at ss put the preamp output at 0.54 V and the
+*   StrongARM inputs barely turned on.
+* docs/architecture.md, block 7
+.subckt comparator inp inn clk out outb vdd vss
+* bias: ~15 uA through a 10 um xhigh_po into a diode nfet, mirrored 1:1
+XRb  vdd nb vss sky130_fd_pr__res_xhigh_po_0p35 L=10 mult=1
+XMb  nb  nb vss vss sky130_fd_pr__nfet_01v8 L=1 W=2 nf=1
+XMtp tp  nb vss vss sky130_fd_pr__nfet_01v8 L=1 W=2 nf=1
+* preamp (pa_p follows inp's side: inp up -> pa_n down -> pa_p up)
+XMa1 pa_n inp tp vss sky130_fd_pr__nfet_01v8 L=0.5 W=4 nf=2
+XMa2 pa_p inn tp vss sky130_fd_pr__nfet_01v8 L=0.5 W=4 nf=2
+XMl1 pa_n pa_n vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=4 nf=1
+XMl2 pa_p pa_p vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=4 nf=1
+* StrongARM, driven by the preamp: pa_p high <=> inp > inn
+XMt  tail clk vss  vss sky130_fd_pr__nfet_01v8 L=0.15 W=4 nf=2
+XM1  xp   pa_p tail vss sky130_fd_pr__nfet_01v8 L=0.5  W=4 nf=2
+XM2  xn   pa_n tail vss sky130_fd_pr__nfet_01v8 L=0.5  W=4 nf=2
+* cross-coupled latch: on is the output above the pa_p device
+XM3  on   op   xp  vss sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1
+XM4  op   on   xn  vss sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1
+XM5  on   op   vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1 nf=1
+XM6  op   on   vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1 nf=1
+* reset (clk low): precharge outputs and the input-pair drains to vdd
+XR1  on   clk  vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1 nf=1
+XR2  op   clk  vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1 nf=1
+XR3  xp   clk  vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+XR4  xn   clk  vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+* equal loads on both latch outputs, then an SR latch (active-high NOR)
+Xi1  on vss vss vdd vdd s  sky130_fd_sc_hd__inv_1
+Xi2  op vss vss vdd vdd r  sky130_fd_sc_hd__inv_1
+Xn1  r outb vss vss vdd vdd out  sky130_fd_sc_hd__nor2_1
+Xn2  s out  vss vss vdd vdd outb sky130_fd_sc_hd__nor2_1
+.ends comparator

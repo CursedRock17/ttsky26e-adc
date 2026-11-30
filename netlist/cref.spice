@@ -1,0 +1,10 @@
+* cref: held reference cap on refh, nfet gate cap, sized to match the top
+*   plate (Ctot 5.1 pF + ~0.3 pF parasitic) so the StrongARM kickback is
+*   common mode. With ~2 pF here the kickback differential was ~3.6 mV
+*   (half an LSB) at the decision instant and flipped a 4 mV decision
+*   (sim/sar_analog, code F9).
+*   22 x (W=8 L=4, 2 fingers) = 704 um2 at 7.5 fF/um2 ~ 5.3 pF
+* docs/architecture.md, block 5
+.subckt cref refh vss
+XMc vss refh vss vss sky130_fd_pr__nfet_01v8 L=4 W=8 nf=2 m=22
+.ends cref

@@ -42,4 +42,26 @@ module tb ();
       .done   (done)
   );
 
+  // wrapper with the TT pin map, driven by the same stimulus
+  wire [7:0] uo_out;
+  wire [7:0] uio_out;
+  wire [7:0] uio_oe;
+  wire       d_sample;
+  wire       d_cmp_clk;
+  wire [7:0] d_dac;
+  wire       d_cmp = (vin_code >= d_dac);
+
+  sar_digital dig (
+      .clk    (clk),
+      .rst_n  (rst_n),
+      .ui_in  ({cont, start}),
+      .uo_out (uo_out),
+      .uio_out(uio_out),
+      .uio_oe (uio_oe),
+      .sample (d_sample),
+      .cmp_clk(d_cmp_clk),
+      .dac    (d_dac),
+      .cmp    (d_cmp)
+  );
+
 endmodule

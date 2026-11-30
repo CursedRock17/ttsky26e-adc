@@ -1,0 +1,31 @@
+* phase_gen: switch phases from the SAR logic's sample and cmp_clk
+*   ts/ts_n : top + refh switches, follow sample
+*   sb/sb_n : slice VIN switches, sample with the falling edge delayed
+*             18-28 ns (ff..ss) so the top plate opens first AND the bottom
+*             plates settle from the top switch's charge-injection kick
+*             before they leave VIN (bottom-plate sampling).
+*   clk_c   : buffered comparator strobe
+*
+*   Delay: a starved pull-up (pfet L=4) charges a MOS cap, then an inverter
+*   squares it up. A first cut used 4 dlygate4sd3 cells (~2 ns): at sf, with
+*   VIN near the top rail, the code-80 residue was off by 12 mV. The longer
+*   delay did not fix that (the cause is the MSB-trial undershoot, see
+*   docs/architecture.md open item 1), but it is the margin bottom-plate
+*   sampling should have. The bit-cycle budget still has 72 ns of the first
+*   100 ns window for DAC settling (needs 22 ns, worst corner).
+* docs/architecture.md, block 8
+.subckt phase_gen sample cmp_clk ts ts_n sb sb_n clk_c vdd vss
+Xa  sample vss vss vdd vdd s_n  sky130_fd_sc_hd__inv_2
+Xb  s_n    vss vss vdd vdd ts   sky130_fd_sc_hd__inv_4
+Xc  ts     vss vss vdd vdd ts_n sky130_fd_sc_hd__inv_4
+* falling-edge delay of sample: x rises slowly when sample falls
+XMp x sample vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=0.42 nf=1
+XMn x sample vss vss sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMc vss x vss vss sky130_fd_pr__nfet_01v8 L=4 W=4 nf=1
+Xd  x      vss vss vdd vdd dly sky130_fd_sc_hd__inv_1
+* sb = sample OR (sample delayed): rises at once, falls 18-28 ns late
+Xo  sample dly vss vss vdd vdd sbi sky130_fd_sc_hd__or2_1
+Xe  sbi    vss vss vdd vdd sb_n sky130_fd_sc_hd__inv_4
+Xf  sb_n   vss vss vdd vdd sb   sky130_fd_sc_hd__inv_4
+Xk  cmp_clk vss vss vdd vdd clk_c sky130_fd_sc_hd__buf_4
+.ends phase_gen

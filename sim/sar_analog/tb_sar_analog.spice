@@ -1,0 +1,101 @@
+* Open-loop test of the whole analog chain (no SAR logic):
+* phase_gen + top_switch + cref + vcm_gen + 9 cdac_slices + cdac_array +
+* comparator (netlist/sar_analog.spice). Codes are forced with PWL sources.
+*
+* Run: sim/run.sh sar_analog tt ss ff sf fs
+*
+* Two samples, each tracked for 400 ns (4 clocks at 10 MHz) after a
+* full-scale step on the bottom plates:
+*   A: bottom plates at VREF (code FF), VIN = 0.05 V
+*   B: bottom plates at GND  (code 00), VIN = 1.75 V
+* With top and refh held, Vtop - Vrefh = k * (DAC(code) - VIN_sampled),
+* k = Ctot / (Ctot + Cpar). Measured:
+*   k            from codes 00 and 80 of sample A (residues far from zero
+*                include the nonlinear junction parasitics on top; at a
+*                decision point Vtop = Vrefh and those drop out)
+*   ea_mv, eb_mv threshold error: VIN where the residue crosses zero,
+*                interpolated between adjacent codes (07/08 and F8/F9),
+*                minus the source value. Common part = offset, difference
+*                = gain error + INL between the two points.
+*   lsb_a_mv     residue step 07 -> 08 divided by k (ideal 7.03 mV)
+*   msb_settle   residue 30 ns after the 00 -> 80 step minus final, at the input
+*   cmp_*        comparator decisions (1 = VIN above DAC): 07 -> 1, 08 -> 0,
+*                F8 -> 1, F9 -> 0
+*   refh_a/b     held reference; must be back near 0.9 V after a full-scale step
+
+.include ../common/corner.spice
+.include ../../netlist/sar_analog.spice
+
+.param vdd=1.8 vref=1.8
+
+Vdd  vdd   0 {vdd}
+Vss  vss   0 0
+* sources behind the Tiny Tapeout analog path (500 Ohm max)
+Vin  vin_s 0 pwl(0 0.05 1750n 0.05 1760n 1.75)
+Rin  vin_s vin 500
+Vrf  vref_s 0 {vref}
+Rrf  vref_s vref 500
+
+* timeline (ns): A: sample 100-500, codes 00@500 80@800 07@1100 08@1400 00@1700
+*                B: sample 1800-2200, codes 80@2200 F8@2500 F9@2800
+* Only codes a real SAR search can reach (top plate stays inside 0..1.8 V).
+Vsmp sample 0 pwl(0 0 100n 0 100.1n 1.8 500n 1.8 500.1n 0
++                1800n 0 1800.1n 1.8 2200n 1.8 2200.1n 0)
+* bits before 100 ns: FF (sample A starts from VREF on every bottom plate)
+.param tr=0.1n
+Vd7 d7 0 pwl(0 1.8 100n 1.8 {100n+tr} 0 800n 0 {800n+tr} 1.8 1100n 1.8 {1100n+tr} 0
++            2200n 0 {2200n+tr} 1.8)
+Vd6 d6 0 pwl(0 1.8 100n 1.8 {100n+tr} 0 2500n 0 {2500n+tr} 1.8)
+Vd5 d5 0 pwl(0 1.8 100n 1.8 {100n+tr} 0 2500n 0 {2500n+tr} 1.8)
+Vd4 d4 0 pwl(0 1.8 100n 1.8 {100n+tr} 0 2500n 0 {2500n+tr} 1.8)
+Vd3 d3 0 pwl(0 1.8 100n 1.8 {100n+tr} 0 1400n 0 {1400n+tr} 1.8 1700n 1.8 {1700n+tr} 0
++            2500n 0 {2500n+tr} 1.8)
+Vd2 d2 0 pwl(0 1.8 100n 1.8 {100n+tr} 0 1100n 0 {1100n+tr} 1.8 1400n 1.8 {1400n+tr} 0)
+Vd1 d1 0 pwl(0 1.8 100n 1.8 {100n+tr} 0 1100n 0 {1100n+tr} 1.8 1400n 1.8 {1400n+tr} 0)
+Vd0 d0 0 pwl(0 1.8 100n 1.8 {100n+tr} 0 1100n 0 {1100n+tr} 1.8 1400n 1.8 {1400n+tr} 0
++            2800n 0 {2800n+tr} 1.8)
+* comparator strobe in the last 100 ns of each 300 ns code window
+Vck cmp_clk 0 pwl(0 0 1300n 0 1300.1n 1.8 1390n 1.8 1390.1n 0
++                1600n 0 1600.1n 1.8 1690n 1.8 1690.1n 0
++                2700n 0 2700.1n 1.8 2790n 1.8 2790.1n 0
++                3000n 0 3000.1n 1.8 3090n 1.8 3090.1n 0)
+
+Xadc vin vref sample cmp_clk d7 d6 d5 d4 d3 d2 d1 d0 cmp top refh vdd vss sar_analog
+* top-plate routing parasitic on top of the device parasitics in the netlist
+Cpt top 0 300f
+Cl  cmp 0 5f
+
+.control
+  tran 50p 3100n 0 20p
+  let res = v(top) - v(refh)
+  meas tran r00a  find res at=790n
+  meas tran r80a  find res at=1090n
+  meas tran r80e  find res at=830n
+  meas tran r07a  find res at=1290n
+  meas tran r08a  find res at=1590n
+  meas tran r80b  find res at=2490n
+  meas tran rf8b  find res at=2690n
+  meas tran rf9b  find res at=2990n
+  meas tran cmp_07 find v(cmp) at=1395n
+  meas tran cmp_08 find v(cmp) at=1695n
+  meas tran cmp_f8 find v(cmp) at=2795n
+  meas tran cmp_f9 find v(cmp) at=3095n
+  meas tran refh_a find v(refh) at=790n
+  meas tran refh_b find v(refh) at=2490n
+  let k = (r80a - r00a) / 0.9
+  let lsb = 1.8 / 256
+  let vin_a = (7 - r07a / (r08a - r07a)) * lsb
+  let vin_b = (248 - rf8b / (rf9b - rf8b)) * lsb
+  let ea_mv = (vin_a - 0.05) * 1000
+  let eb_mv = (vin_b - 1.75) * 1000
+  let lsb_a_mv = (r08a - r07a) / k * 1000
+  let msb_settle_mv = (r80e - r80a) / k * 1000
+  print k ea_mv eb_mv lsb_a_mv msb_settle_mv
+  * pass: threshold errors within 4 LSB (offset), their difference within
+  * 0.5 LSB, LSB step within 10 %, MSB step settled to 0.5 LSB in 30 ns,
+  * right comparator decisions, refh back within 50 mV of 0.9 V
+  let pass = (abs(ea_mv - eb_mv) lt 3.5) and (abs(ea_mv) lt 28) and (abs(eb_mv) lt 28) and (abs(lsb_a_mv - 7.03) lt 0.7) and (abs(msb_settle_mv) lt 3.5) and (cmp_07 gt 1.5) and (cmp_08 lt 0.3) and (cmp_f8 gt 1.5) and (cmp_f9 lt 0.3) and (abs(refh_a - 0.9) lt 0.05) and (abs(refh_b - 0.9) lt 0.05)
+  print pass
+.endc
+
+.end

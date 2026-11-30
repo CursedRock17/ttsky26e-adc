@@ -72,7 +72,7 @@ sample window is 4 clocks.
 |---|---|---|---|---|
 | 1 | `sar_digital` | digital, hardened with LibreLane | clk, rst_n, ui_in[1:0] -> uo_out, uio_out, uio_oe; sample, cmp_clk, dac[7:0] out; cmp in | `sar_logic` with SAMPLE_CYCLES=4 |
 | 2 | `cdac_array` | MIM array | top, b[7:0], bd (dummy), vss | 256 units 3x3 um (20 fF), Ctot 5.1 pF, 16x16 common centroid + 1 ring of dummies |
-| 3 | `cdac_slice` (x9) | switches + gates | vin, vref, d, sb, sb_n -> bp | VIN TG nfet 5, pfet 8x2 um (single fingers); PMOS to VREF W=2; NMOS to GND W=1; one size for all 9 slices |
+| 3 | `cdac_slice` (x9) | switches + gates | vin, vref, d, sb, sb_n -> bp | VIN TG nfet 5, pfet 8x2 um (single fingers); PMOS to VREF 8/0.15; NMOS to GND 1/1 (slew-limited, open item 1); one size for all 9 slices |
 | 4 | `top_switch` | 2 TGs | vcm, ts, ts_n -> top, refh | same TG on both: nfet 7x2, pfet 7x3 um, single fingers (0.9 kOhm at 0.9 V, ss) |
 | 5 | `cref` | MOS cap | refh, vss | ~5.3 pF nfet gate cap (704 um2), matched to the top plate |
 | 6 | `vcm_gen` | poly divider + decap | vdd, vss -> vcm | 2 x 20 kOhm xhigh_po (45 uA), 1 pF MOS decap |
@@ -121,10 +121,33 @@ the same size so the layout is 9 copies of one cell.
 
 ```
  bp = sb ? VIN : (d ? VREF : GND)
-   VIN TG    : n gate = sb, p gate = sb_n          (W 4 / 8)
-   VREF PMOS : gate = NAND(d, sb_n)                (W 2)
-   GND NMOS  : gate = NOR(d, sb)                   (W 1)
+   VIN TG    : n gate = sb, p gate = sb_n          (nfet 5/0.15, pfet 2 x 8/0.15)
+   VREF PMOS : gate = NAND(d, sb_n)                (8/0.15)
+   GND NMOS  : gate = NOR(d, sb)                   (1/1, long channel)
 ```
+
+**Reference-switch ratio (open item 1, fixed).** On the MSB trial b7's
+pull-up has to hold b7 at VREF while the pull-downs of all eight other
+slices pull the other half of the array down through the top plate (and,
+mirrored, the pull-downs have to hold their plates at ground while b7's
+pull-up pushes them up). Uniform slices make the first case the hard one:
+one pull-up against the sum of eight pull-downs. The fix is a weak,
+slew-limited pull-down (1/1: the 64-unit b6 plate swings in ~10-20 ns) and a
+4x stronger pull-up (8/0.15). Sweep at sf (top plate minimum on the release,
+must stay above -0.2 V): 2/0.15 + 1/0.15 (old) -0.49 V; 8/0.15 + 1/0.15
+-0.38 V; 6/0.15 + 0.52/0.15 -0.29 V; 8/0.15 + 0.42/0.15 -0.11 V;
+4/0.15 + 0.42/0.5 +0.05 V (but 6 mV unsettled at ss/fs); 8/0.15 + 1/1
++0.06 V and settled at every corner. The mirror case (top_max) is at most
+1.89 V (fs).
+
+Layout: `mag/cdac_slice.mag` from `scripts/layout/cdac_slice.tcl`,
+33.2 x 6.8 um, nine copies stack at 6.8 um pitch (61.2 um). Devices are
+rotated so W runs along x; met3 rails vin, sb, vss, sb_n, vdd, vref run the
+full height (x = 3.0-3.6, 7.3-7.95, 8.3-8.9, 13.84-14.44, 15.2-15.8,
+27.3-27.9) and connect by abutment; bp is met3 on the left edge
+(x 0-0.6, y 1.3-5.6), d is met2 on the right edge (y 0.86-1.14).
+DRC 0 (also for 9 stacked copies, flattened, drc(full)); LVS matches
+netlist/cdac_slice.spice (mag/lvs/cdac_slice.out).
 
 Worst slice is b7 (2.56 pF): TG rmax 8.5 kOhm at ss (device sweep §1), so
 tracking tau, including the 500 Ohm TT pin and the top switch, is about
@@ -189,12 +212,15 @@ cautions 4 and 5).
 ### 8. phase_gen
 
 - `ts`/`ts_n` (top and refh switches) follow `sample` with a short delay.
-- `sb`/`sb_n` (slice VIN switches) follow `sample` with about 3 ns more on
-  the falling edge, so the top plate is already floating when the bottom
-  plates leave VIN. That is bottom-plate sampling.
+- `sb`/`sb_n` (slice VIN switches) follow `sample` with 18-28 ns (ff..ss)
+  more on the falling edge, so the top plate is already floating, and the
+  bottom plates have settled from the top switch's charge-injection kick,
+  when they leave VIN. That is bottom-plate sampling.
 - `clk_c` is the buffered `cmp_clk`.
 
-The delay is an inverter chain with long-L devices and needs no bias.
+The delay is a starved pull-up (pfet L=4) charging a MOS cap, squared up by
+an inverter, ORed with `sample`; it needs no bias. The bit-cycle budget
+keeps 72 ns of the first 100 ns window for DAC settling.
 
 ## Floorplan (161 x 225.76 um, origin bottom left)
 
@@ -244,16 +270,15 @@ has a bench that runs. Results on sky130A `libs.tech/ngspice`:
 | `digital/` LibreLane | 150 x 40 um macro: DRC 0 (Magic, KLayout), LVS clean, antenna 0, setup slack +75.8 ns at 10 MHz |
 | comparator, tt/ss/ff/sf/fs | right decision at +/-0.5 mV; delay 0.9 ns (ff) to 4.7 ns (ss) |
 | comparator offset, tt_mm, 40 runs | sigma 7.4 mV, 3 sigma 22 mV (target < 28 mV) |
-| sar_analog, tt/ss/ff/fs | pass: threshold errors +0.5 mV at VIN = 0.05 V and -0.9 to -3.0 mV at 1.75 V (under 0.5 LSB apart), LSB step 7.030 mV (ideal 7.031), MSB step settled to 1.8 mV in 30 ns |
-| sar_analog, sf | **fail**: threshold error -13.4 mV (1.9 LSB) at VIN = 1.75 V; +0.55 mV at 0.05 V. Cause found, not fixed: open item 1 below |
+| sar_analog, tt/ss/ff/sf/fs | pass at all five: threshold errors +0.50 to +0.55 mV at VIN = 0.05 V and -0.70 to -1.00 mV at 1.75 V (1.3-1.5 mV apart, limit 3.5), LSB step 7.030-7.032 mV (ideal 7.031), MSB step settled to 1.1 mV in 30 ns rising and 0.38 mV in 70 ns falling (worst ss/fs), top plate 0.065 to 1.89 V through the full-scale steps (limits -0.2 / 2.1 V). Was a fail at sf (-13.4 mV, top plate -0.50 V) before the open item 1 fix |
 | sar_top closed loop, tt (transistor level + gate-level SAR, 10 conversions incl. both ends and the major carries) | pass: 9 exact, 1 off by one (254.5 LSB -> 253). Run with the 4-gate release delay; re-runs at tt and ss with the current phase_gen were in progress at commit time |
 
 ### What the rollout changed in the architecture
 
 The research sweep budgeted switch time constants and cap matching. The
-transistor-level benches found six things it missed. The first five are
-fixed in the netlists and described in the block sections above; the sixth
-is open item 1.
+transistor-level benches found six things it missed. All six are fixed in
+the netlists and described in the block sections above; the sixth is the
+MSB-trial undershoot (open item 1).
 
 1. VCM recovery after a full-scale step (vcm_gen: 2 x 100 kOhm -> 2 x 20 kOhm).
 2. Fingered switches are much weaker at mid-rail (top_switch, cdac_slice:
@@ -262,12 +287,19 @@ is open item 1.
 4. StrongARM kickback is differential because the top plate's impedance at
    the decision instant is not a cap to ground (comparator: static preamp).
 5. `MF=` on the sky130 MIM model does not multiply the capacitance (`m=` does).
-6. Uniform bottom-plate drivers let the top plate dip below ground on the
-   MSB trial when VIN is near VREF (open item 1).
+6. Fast pull-downs against a weak MSB pull-up let the top plate dip below
+   ground on the MSB trial when VIN is near VREF (cdac_slice: pull-down
+   1/0.15 -> 1/1 slew-limited, pull-up 2/0.15 -> 8/0.15; open item 1).
 
 ## Risks and open items
 
-1. **MSB-trial undershoot of the top plate (VIN near VREF). Not fixed.**
+1. **MSB-trial undershoot of the top plate (VIN near VREF). Fixed** in
+   `cdac_slice` (block 3): pull-down 1/0.15 -> 1/1 (slew-limited), pull-up
+   2/0.15 -> 8/0.15, all nine slices still identical, port list unchanged.
+   sim/sar_analog now checks the top plate (top_min > -0.2 V on the sample-B
+   release, top_max < 2.1 V after the 00 -> 80 step) and the falling MSB
+   settling (msb_fall, 70 ns). sf: top_min -0.49 -> +0.065 V, eb_mv
+   -13.4 -> -0.73 mV; passes at tt/ss/ff/sf/fs. The original analysis:
    With VCM = VREF/2 the top plate's static range is exactly 0 to 1.8 V,
    and the MSB trial of VIN = VREF puts it at 0 V. On release from
    sampling, b7's pull-up and the pull-downs of the other half are joined
@@ -281,7 +313,8 @@ is open item 1.
    Ruled out on the way: switch leakage (< 5 pA), the comparator input
    (bisected), charge-injection split (same at sf and tt), and a later
    pull-down enable (tried, no effect, reverted).
-   Fix options, in order of preference:
+   Fix options considered ((a) was taken, with one pull-up size for all
+   slices instead of binary-scaled drivers):
    (a) slew-limit the pull-downs (long-L NMOS, ~20 ns full swing) and make
    the MSB pull-up much stronger than the rest (binary-scaled drivers,
    Rp(b7) under ~0.1 x Rn); re-check DAC settling in the 100 ns window;

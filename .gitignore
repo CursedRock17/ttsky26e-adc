@@ -13,3 +13,4 @@ test/gate_level_netlist.v
 *.log
 sim/**/out/
 sim/common/corner.spice
+sim/sweeps/__pycache__/

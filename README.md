@@ -5,6 +5,7 @@
 ![](../../workflows/test/badge.svg)
 
 - [Project documentation](docs/info.md)
+- [Block architecture and research sweep](docs/architecture.md)
 - [Design notes and tapeout cautions](docs/design-notes.md)
 
 ## Layout of this repo
@@ -17,6 +18,7 @@
 | `test/` | cocotb tests for the SAR logic (`make -C test`) |
 | `xschem/<block>/` | Schematics: comparator, cdac, sample_hold, sar_top |
 | `sim/<block>/` | ngspice testbenches, run with `sim/run.sh <block> <corner>...` |
+| `sim/sweeps/` | Research sweep behind the architecture (device + Monte-Carlo CDAC); results in `sim/sweeps/results/` |
 | `mag/` | Magic layout |
 | `gds/`, `lef/` | **Placeholder** layout (no devices) so the precheck passes; see `mag/README.md` |
 | `scripts/make_placeholder_gds.py` | Regenerates the placeholder from the 1x2 template DEF |

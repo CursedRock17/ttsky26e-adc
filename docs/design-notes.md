@@ -60,18 +60,17 @@ hardening it as a small macro with LibreLane/OpenLane and placing it in Magic,
 or by placing sky130 standard cells by hand. The cocotb tests in `test/` check
 the logic before you do that.
 
-## Architecture (from your notes)
+## Architecture
 
-Based on Carsten Wulff's SAR (the video in your "8-Bit SAR ADC Tapeout"
-notes): bootstrapped switches sample the input onto the top plates (Wulff's
-is differential; this repo's pinout is single-ended VIN with an external VREF
-on ua[1]); the bottom plates are flipped between VDD and GND during bit cycling;
-a StrongARM latch with an NMOS input stage makes each decision. In Wulff's
-version the bottom-plate switching is part of the comparator's clock loop, so
-the SAR is self-timed. `sar_logic.v` starts with a clocked version; swapping
-in the self-timed loop is an open choice.
+The block architecture, with the numbers behind each choice, is in
+[architecture.md](architecture.md). In short: bottom-plate sampling onto a
+16x16 array of 3x3 um MIM units (5.1 pF), top plate held at VCM, a
+pseudo-differential held reference so VCM noise cancels, and an NMOS
+StrongARM comparator at a fixed 0.9 V common mode. It is clocked, 21 clocks
+per conversion (476 kS/s at 10 MHz).
 
-Open TODOs: single-ended vs differential input, unit capacitor and type,
-comparator offset target, clock. VREF comes in through a ua pin, so its
-series resistance (under 500 ohm) and the board's pin loading are in the
-reference path; check CDAC settling with that in the loop (caution 6).
+It started from Carsten Wulff's SAR (bootstrapped top-plate sampling,
+self-timed). The research sweep moved away from that for a single-ended
+input: with top-plate sampling the comparator common mode follows VIN, and
+the bootstrap circuit puts a node above VDD next to the ua pins
+(caution 2). See architecture.md, "Conversion scheme".

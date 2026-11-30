@@ -1,0 +1,32 @@
+# CDAC unit-cap sweep: 2000 Monte-Carlo arrays per size, PDK MIM mismatch
+# DNL/INL are endpoint-fit, in LSB. Yield = fraction of arrays meeting the bound.
+   unit  Cu fF sig_u% Ctot pF area um2 tile% kTC uV DNL99.7 INL99.7 y|DNL|<.5    NMC
+2.0x2.0   9.30   1.40    2.38     4293  11.8   41.7   0.672   0.387    0.9765 1.0000
+2.5x2.5  14.13   1.12    3.62     5553  15.3   33.8   0.531   0.302    0.9935 1.0000
+3.0x3.0  19.96   0.93    5.11     6976  19.2   28.5   0.469   0.273    0.9985 1.0000
+3.5x3.5  26.79   0.80    6.86     8560  23.6   24.6   0.375   0.240    1.0000 1.0000
+4.0x4.0  34.62   0.70    8.86    10306  28.4   21.6   0.313   0.189    1.0000 1.0000
+
+# Sampling settling (full-scale step, worst corner), chosen unit 3x3 um
+  tau_track ~ R_tg*C_msb + (R_top+R_pin)*C_tot = 34.4 ns; 0.5 LSB needs 6.24 tau = 215 ns
+  fclk    5 MHz, SAMPLE_CYCLES 2: t_s   400 ns =  11.6 tau ok   ->    263 kS/s
+  fclk    5 MHz, SAMPLE_CYCLES 4: t_s   800 ns =  23.2 tau ok   ->    238 kS/s
+  fclk    5 MHz, SAMPLE_CYCLES 6: t_s  1200 ns =  34.8 tau ok   ->    217 kS/s
+  fclk   10 MHz, SAMPLE_CYCLES 2: t_s   200 ns =   5.8 tau NO   ->    526 kS/s
+  fclk   10 MHz, SAMPLE_CYCLES 4: t_s   400 ns =  11.6 tau ok   ->    476 kS/s
+  fclk   10 MHz, SAMPLE_CYCLES 6: t_s   600 ns =  17.4 tau ok   ->    435 kS/s
+  fclk   16 MHz, SAMPLE_CYCLES 2: t_s   125 ns =   3.6 tau NO   ->    842 kS/s
+  fclk   16 MHz, SAMPLE_CYCLES 4: t_s   250 ns =   7.3 tau ok   ->    762 kS/s
+  fclk   16 MHz, SAMPLE_CYCLES 6: t_s   375 ns =  10.9 tau ok   ->    696 kS/s
+  fclk   25 MHz, SAMPLE_CYCLES 2: t_s    80 ns =   2.3 tau NO   ->   1316 kS/s
+  fclk   25 MHz, SAMPLE_CYCLES 4: t_s   160 ns =   4.6 tau NO   ->   1190 kS/s
+  fclk   25 MHz, SAMPLE_CYCLES 6: t_s   240 ns =   7.0 tau ok   ->   1087 kS/s
+
+# Bit-cycle DAC settling (one clock per DAC step), MSB step, worst corner
+  VREF 1.8 V: tau ~ 3.5 ns; 0.5 LSB in 22 ns (budget at 10 MHz: 100 ns)
+  VREF 1.2 V: tau ~ 12.1 ns; 0.5 LSB in 75 ns (budget at 10 MHz: 100 ns)
+
+# Comparator budget
+  LSB = 7.03 mV. Noise target sigma < LSB/4 = 1.76 mV.
+  Offset is a static code shift here (top plate converges to VCM, comparator
+  CM fixed), so it does not hurt DNL/INL. Target |Vos| < 4 LSB at 3 sigma.
